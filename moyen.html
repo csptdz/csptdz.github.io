@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تمارين واختبارات المتوسط</title>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:12px;background:#e2e8f0;color:#1e293b;font:17px/32px "Playpen Sans Arabic",Tahoma,cursive;overflow-x:hidden}
+main{--c:#334155;max-width:680px;margin:auto;min-height:90vh;padding:16px 52px 30px 14px;position:relative;transform-origin:right center;border-radius:8px;
+background:linear-gradient(to left,#0000 40px,var(--c) 40px 42px,#0000 42px),repeating-linear-gradient(#0000 0 31px,#64748b40 31px 32px),repeating-linear-gradient(90deg,#0000 0 31px,#64748b18 31px 32px),#fffefa;box-shadow:-5px 5px 0 #cbd5e1,0 12px 24px #0003}
+main::after{content:"";position:absolute;right:8px;top:20px;bottom:20px;width:18px;background:radial-gradient(circle,#475569 6px,#0000 7px) 0 0/18px 48px}
+h1{font-size:1.3rem;text-align:center;color:var(--c);border-bottom:2px dashed var(--c);padding-bottom:8px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;width:100%;margin-top:8px;padding:8px;background:#ffffffe0;color:inherit;border:2px solid var(--c);border-radius:10px;cursor:pointer}
+.ok{background:#dcfce7}.no{background:#fee2e2}a{color:var(--c)}
+</style>
+</head>
+<body>
+<main><h1>📓 كراس المتوسط</h1><div id="app"></div><p style="text-align:center"><a href="./">العودة إلى المتجر</a></p></main>
+<script>
+// لكل مادة: [السنتان 1-2 ، السنتان 3-4] ، والصيغة: سؤال|سؤال عكسي|عنصر:مقابله;...
+const P={
+"اللغة العربية":["ما ضد «%»؟|ما ضد «%»؟|الكرم:البخل;الشجاعة:الجبن;الصدق:الكذب;العلم:الجهل;النور:الظلام;الأمل:اليأس;الحرب:السلم;الغنى:الفقر;القوة:الضعف;النجاح:الفشل;الحب:الكره;العدل:الظلم;النشاط:الكسل;الأمانة:الخيانة;الفرح:الحزن",
+"ما جمع «%»؟|ما مفرد «%»؟|كتاب:كتب;قلب:قلوب;فارس:فرسان;حديقة:حدائق;شاعر:شعراء;عالم:علماء;غصن:أغصان;نهر:أنهار;مصباح:مصابيح;سفينة:سفن;أديب:أدباء;جزيرة:جزر;عصفور:عصافير;خبر:أخبار;وطن:أوطان"],
+"الفيزياء":["ما وحدة %؟|ما المقدار الذي وحدته %؟|الطول:المتر;الكتلة:الكيلوغرام;الزمن:الثانية;الحجم:المتر المكعب;المساحة:المتر المربع;شدة التيار:الأمبير;التوتر الكهربائي:الفولط;المقاومة الكهربائية:الأوم;القوة:النيوتن;الطاقة:الجول;الاستطاعة:الواط;التواتر:الهرتز;الضغط:الباسكال;السرعة:المتر في الثانية;درجة الحرارة (النظام الدولي):الكلفن",
+"ما رمز عنصر %؟|ما العنصر الذي رمزه %؟|الهيدروجين:H;الأكسجين:O;الكربون:C;الآزوت:N;الصوديوم:Na;الكلور:Cl;الحديد:Fe;النحاس:Cu;الزنك:Zn;الألمنيوم:Al;الكالسيوم:Ca;البوتاسيوم:K;المغنيزيوم:Mg;الكبريت:S;الفضة:Ag"],
+"علوم الطبيعة والحياة":["ما وظيفة %؟|ما العضو الذي وظيفته %؟|العين:الرؤية;الأذن:السمع;الأنف:الشم;اللسان:الذوق;القلب:ضخ الدم;الرئة:تبادل الغازات;المعدة:الهضم المعدي;الكلية:تشكيل البول;المثانة:تخزين البول;المعي الدقيق:امتصاص المغذيات;الجذر:امتصاص الماء;الورقة:التركيب الضوئي;الزهرة:التكاثر;الدماغ:الإدراك الواعي;العضلة:التقلص",
+"ما المصطلح الموافق لـ: %؟|ما تعريف %؟|خلية نقل الأكسجين:الكرية الحمراء;خلايا الدفاع:الكريات البيضاء;عناصر تخثر الدم:الصفائح الدموية;سائل الدم:البلازما;الخلية العصبية:العصبون;حامل المعلومة الوراثية:ADN;غاز يطرحه الزفير بكثرة:ثاني أكسيد الكربون;صبغة النبات الخضراء:اليخضور;وحدة بناء الكائن الحي:الخلية;بلعمة الجراثيم:دفاع لا نوعي;مواد تفرزها اللمفاويات B:الأجسام المضادة;مكان تبادل الغازات:الأسناخ الرئوية;أنزيم اللعاب:الأميلاز;ناتج هضم البروتينات:الأحماض الأمينية;ناتج هضم النشاء النهائي:الغلوكوز"],
+"التاريخ والجغرافيا":["ما عاصمة %؟|%: عاصمة أي دولة؟|تونس:تونس العاصمة;المغرب:الرباط;ليبيا:طرابلس;مصر:القاهرة;مالي:باماكو;النيجر:نيامي;موريتانيا:نواكشوط;فرنسا:باريس;إيطاليا:روما;إسبانيا:مدريد;تركيا:أنقرة;اليابان:طوكيو;الصين:بكين;روسيا:موسكو;ألمانيا:برلين",
+"متى كان: %؟|ما الحدث الموافق لـ %؟|احتلال مدينة الجزائر:1830;مبايعة الأمير عبد القادر:1832;معاهدة التافنة:1837;ثورة المقراني:1871;تأسيس نجم شمال إفريقيا:1926;تأسيس جمعية العلماء:1931;تأسيس حزب الشعب:1937;مجازر سطيف وقالمة:1945;اندلاع الثورة:1954;هجومات الشمال القسنطيني:1955;مؤتمر الصومام:1956;إضراب الثمانية أيام:1957;تأسيس الحكومة المؤقتة:1958;مظاهرات 11 ديسمبر:1960;وقف إطلاق النار:1962"],
+"التربية الإسلامية":["ما رقم سورة %؟|ما السورة رقم %؟|الفاتحة:1;البقرة:2;آل عمران:3;النساء:4;المائدة:5;الأنعام:6;الأعراف:7;الأنفال:8;التوبة:9;يونس:10;يس:36;الرحمن:55;الملك:67;الإخلاص:112;الناس:114",
+"من هو النبي الذي %؟|بماذا عُرف %؟ (الذي...)|بنى السفينة:نوح;ابتلعه الحوت:يونس;كلمه الله عند الطور:موسى;رفع قواعد الكعبة مع ابنه:إبراهيم;اشتهر بالصبر على المرض:أيوب;فسر رؤيا الملك:يوسف;ألان الله له الحديد:داود;علمه الله منطق الطير:سليمان;هو أبو البشر:آدم;أرسل إلى عاد:هود;أرسل إلى ثمود:صالح;أرسل إلى مدين:شعيب;ولد دون أب:عيسى;بشر بيحيى في كبره:زكريا;هو خاتم النبيين:محمد ﷺ"],
+"English":["What is «%» in English?|What does «%» mean?|مكتبة:library;مستشفى:hospital;معلم:teacher;طبيب:doctor;نافذة:window;حديقة:garden;مطبخ:kitchen;صديق:friend;أسبوع:week;شتاء:winter;صيف:summer;جبل:mountain;بحر:sea;طعام:food;مدينة:city",
+"Past simple of «%»?|«%» is the past of which verb?|go:went;eat:ate;see:saw;write:wrote;take:took;come:came;drink:drank;run:ran;buy:bought;make:made;give:gave;speak:spoke;know:knew;find:found;think:thought"],
+"Français":["Comment dit-on «%» ?|Que veut dire « % » ?|مكتبة:la bibliothèque;مستشفى:l’hôpital;معلم:l’enseignant;طبيب:le médecin;نافذة:la fenêtre;حديقة:le jardin;مطبخ:la cuisine;صديق:l’ami;أسبوع:la semaine;شتاء:l’hiver;صيف:l’été;جبل:la montagne;بحر:la mer;طعام:la nourriture;مدينة:la ville",
+"Participe passé de « % » ?|« % » est le participe passé de ?|avoir:eu;être:été;faire:fait;prendre:pris;voir:vu;venir:venu;pouvoir:pu;vouloir:voulu;savoir:su;boire:bu;lire:lu;écrire:écrit;mettre:mis;ouvrir:ouvert;mourir:mort"],
+"الرياضيات":null
+};
+const app=document.getElementById('app'),main=document.querySelector('main');
+const COL=["#e11d48","#059669","#2563eb","#7c3aed"],Y=["الأولى","الثانية","الثالثة","الرابعة"];
+let year,subj,test,list,i,score,wrong,R=Math.random;
+const rnd=n=>1+Math.floor(R()*n);
+const mix=a=>a.map(x=>[R(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function seed(t){let h=9;for(const c of t)h=Math.imul(h^c.charCodeAt(0),387420489);R=()=>{h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return (h>>>0)/4294967296}}
+function mathQ(){
+ const a=rnd(12)+1,b=rnd(12)+1,c=rnd(9)+1,t=rnd(3);let s,r;
+ if(year==1){if(t==1){s=`${a} + ${b} × ${c}`;r=a+b*c}else if(t==2){s=`${a*11} × ${c}`;r=a*11*c}else{s=`محيط مستطيل بعداه ${a} و ${b}`;r=2*(a+b)}}
+ if(year==2){if(t==1){s=`(−${a}) + (${b})`;r=b-a}else if(t==2){s=`(−${a}) − (−${b})`;r=b-a}else{s=`${c} × (${a} + ${b})`;r=c*(a+b)}}
+ if(year==3){if(t==1){s=`(−${a}) × (−${b})`;r=a*b}else if(t==2){const n=rnd(3)+1;s=`${c}<sup>${n}</sup>`;r=c**n}else{s=`x + ${a} = ${b} ، x = ؟`;r=b-a}}
+ if(year==4){if(t==1){s=`${c}x + ${a} = ${c*b+a} ، x = ؟`;r=b}else if(t==2){s=`√${a*a} + √${b*b}`;r=a+b}else{s=`وتر مثلث قائم ضلعاه ${3*c} و ${4*c}`;r=5*c}}
+ return {q:`<bdi>${s}</bdi>`,r:String(r),o:mix([r,r+1,r-2]).map(String)};
+}
+function make(){
+ if(subj=="الرياضيات"){const seen=new Map();while(seen.size<30){const x=mathQ();seen.set(x.q,x)}return [...seen.values()]}
+ const [f,g,t]=P[subj][year<3?0:1].split('|'),p=t.split(';').map(x=>x.split(':'));
+ const q=[];
+ [[f,0],[g,1]].forEach(([tpl,d])=>p.forEach(x=>{const r=x[1-d],others=mix(p.map(y=>y[1-d]).filter(v=>v!=r)).slice(0,2);q.push({q:tpl.replace('%',x[d]),r,o:mix([r,...others])})}));
+ return mix(q).slice(0,30);
+}
+function btn(t,fn,box=app){const e=document.createElement('button');e.innerHTML=t;e.onclick=fn;box.append(e);return e}
+function page(title){
+ main.style.setProperty('--c',year?COL[year-1]:'#334155');
+ app.innerHTML=`<p><b>${title}</b></p><div class="g"></div>`;scrollTo(0,0);
+ if(main.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)main.animate([{transform:'perspective(1600px) rotateY(75deg)',opacity:.3},{transform:'perspective(1600px) rotateY(0)',opacity:1}],500);
+ return app.querySelector('.g');
+}
+const key=()=>`m${year}${subj}${test}`;
+const best=()=>{try{const v=localStorage.getItem(key());return v?` (${v}%)`:''}catch(e){return ''}};
+function years(){year=0;const g=page('اختر السنة');Y.forEach((n,k)=>btn('السنة '+n+' متوسط',()=>{year=k+1;subjects()},g).style.borderColor=COL[k])}
+function subjects(){const g=page(`السنة ${Y[year-1]} — اختر المادة`);for(const k in P)btn(k,()=>{subj=k;menu()},g);btn('رجوع',years)}
+function menu(){
+ const g=page(subj+' — 30 سؤالًا');
+ test=-1;btn('✏️ تمرين مع التصحيح'+best(),()=>{test=-1;start()},g);
+ const n=subj=="الرياضيات"?10:1;
+ for(let k=0;k<n;k++){test=k;btn('📝 اختبار '+(k+1)+best(),()=>{test=k;start()},g)}
+ btn('رجوع إلى المواد',subjects);
+}
+function start(){R=Math.random;if(test>=0)seed(key());list=make();R=Math.random;i=score=0;wrong=[];ask()}
+function ask(){
+ const x=list[i],g=page(`${subj} — سؤال ${i+1} من 30`);
+ g.className='';g.innerHTML=`<p dir="auto">${x.q}</p>`;
+ x.o.forEach(o=>btn(`<bdi>${o}</bdi>`,e=>{
+  const good=o==x.r;if(good)score++;else wrong.push(x);
+  const next=()=>++i<30?ask():end();
+  if(test>=0)return next();
+  [...g.querySelectorAll('button')].forEach(b=>{b.disabled=true;if(b.textContent==x.r)b.className='ok'});
+  if(!good)e.currentTarget.className='no';
+  btn(i<29?'التالي':'النتيجة',next,g);
+ },g));
+ btn('خروج',menu);
+}
+function end(){
+ const p=Math.round(score*100/30);
+ try{if(p>=+(localStorage.getItem(key())||0))localStorage.setItem(key(),p)}catch(e){}
+ const g=page(`${p>=90?'🌟 ممتاز':p>=70?'👍 جيد':p>=50?'🙂 متوسط':'💪 يحتاج إلى مراجعة'} — ${score} من 30`);
+ g.className='';g.innerHTML=wrong.map(x=>`<p dir="auto">${x.q}<br>✔️ <bdi>${x.r}</bdi></p>`).join('');
+ btn('إعادة',start);btn('رجوع',menu);
+}
+years();
+</script>
+</body>
+</html>
