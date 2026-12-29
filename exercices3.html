@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كراس الامتحانات التفاعلية للمرحلة الابتدائية (السنة 1 إلى 5)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+    .nav-radio {
+      display: none;
+    }
+    #header_bar {
+      background-color: #e11d48;
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+    #header_bar h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+    #header_bar p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+    .grade-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .grade-tab {
+      padding: 10px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      background-color: #ffffff;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .grade-page {
+      display: none;
+    }
+    
+    #nav_g1:checked ~ .grade-tabs .tab_g1 {
+      background-color: #e11d48;
+      color: #ffffff;
+      border-color: #e11d48;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    #nav_g1:checked ~ #header_bar {
+      background-color: #e11d48;
+    }
+    #nav_g1:checked ~ #page_g1 {
+      display: block;
+    }
+    .tab_g1 {
+      border-color: #e11d48;
+      color: #e11d48;
+    }
+    
+    #nav_g2:checked ~ .grade-tabs .tab_g2 {
+      background-color: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    #nav_g2:checked ~ #header_bar {
+      background-color: #d97706;
+    }
+    #nav_g2:checked ~ #page_g2 {
+      display: block;
+    }
+    .tab_g2 {
+      border-color: #d97706;
+      color: #d97706;
+    }
+    
+    #nav_g3:checked ~ .grade-tabs .tab_g3 {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    #nav_g3:checked ~ #header_bar {
+      background-color: #059669;
+    }
+    #nav_g3:checked ~ #page_g3 {
+      display: block;
+    }
+    .tab_g3 {
+      border-color: #059669;
+      color: #059669;
+    }
+    
+    #nav_g4:checked ~ .grade-tabs .tab_g4 {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    #nav_g4:checked ~ #header_bar {
+      background-color: #2563eb;
+    }
+    #nav_g4:checked ~ #page_g4 {
+      display: block;
+    }
+    .tab_g4 {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+    
+    #nav_g5:checked ~ .grade-tabs .tab_g5 {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border-color: #7c3aed;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    #nav_g5:checked ~ #header_bar {
+      background-color: #7c3aed;
+    }
+    #nav_g5:checked ~ #page_g5 {
+      display: block;
+    }
+    .tab_g5 {
+      border-color: #7c3aed;
+      color: #7c3aed;
+    }
+    
+    .subject-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .subj-pill {
+      text-decoration: none;
+      background-color: #ffffff;
+      border: 1.5px solid #334155;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .notebook-page {
+      padding: 28px 58px 28px 24px;
+      position: relative;
+      min-height: 500px;
+    }
+    .notebook-holes {
+      position: absolute;
+      right: 14px;
+      top: 0;
+      bottom: 0;
+      width: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 30px 0;
+      pointer-events: none;
+    }
+    .hole {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
+    }
+    .notebook-banner {
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 2px dashed #334155;
+    }
+    .subject-block {
+      margin-bottom: 34px;
+    }
+    .subject-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #334155;
+    }
+    .q-count-tag {
+      font-size: 0.85rem;
+      padding: 3px 12px;
+      border-radius: 14px;
+    }
+    .question-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+    .topic-badge {
+      display: inline-block;
+      border: 1px solid #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+    .question-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      text-align: right;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 0.98rem;
+      color: #1e293b;
+      cursor: pointer;
+      width: 100%;
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: #f8fafc;
+      border-color: #64748b;
+    }
+    .option-btn.correct {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      font-weight: 700;
+    }
+    .option-btn.incorrect {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+    .hint-details {
+      margin-top: 12px;
+    }
+    .hint-summary {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px dashed #64748b;
+      color: #475569;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .hint-content {
+      margin-top: 8px;
+      padding: 9px 13px;
+      background-color: #fef9c3;
+      border-right: 4px solid #eab308;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #713f12;
+    }
+    .feedback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .feedback-box.correct {
+      display: block;
+      background-color: #f0fdf4;
+      border-right: 4px solid #16a34a;
+      color: #166534;
+    }
+    .feedback-box.incorrect {
+      display: block;
+      background-color: #fef2f2;
+      border-right: 4px solid #dc2626;
+      color: #991b1b;
+    }
+    @media (max-width: 600px) {
+      .notebook-page {
+        padding: 20px 46px 20px 14px;
+      }
+      .notebook-holes {
+        right: 9px;
+      }
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{font-family:"Playpen Sans Arabic",'Segoe UI',Tahoma,cursive}
+.container{overflow:clip;transform-origin:right center;box-shadow:-4px 4px 0 #fff,-5px 5px 0 #cbd5e1,-9px 9px 0 #fff,-10px 10px 0 #cbd5e1,0 16px 30px #0003}
+.notebook-page{padding:24px 56px 30px 14px;line-height:32px}
+.notebook-page::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,#0000 0 31px,#64748b18 31px 32px),repeating-linear-gradient(#0000 0 7px,#64748b12 7px 8px)}
+.notebook-page>*{position:relative}
+.notebook-page>.notebook-holes{position:absolute;right:8px;justify-content:flex-start;gap:34px;overflow:hidden}
+.hole{flex:none;position:relative;background:#475569}
+.hole::after{content:"";position:absolute;right:-16px;top:4px;width:26px;height:6px;border-radius:6px;background:linear-gradient(#f8fafc,#64748b);box-shadow:0 2px 3px #0004}
+.question-card{background:#ffffffc4!important;box-shadow:none}
+.option-btn{background:#ffffffd9}
+.subject-nav-bar{display:grid;grid-template-columns:1fr 1fr;padding:18px}
+.subject-nav-bar>span{grid-column:1/-1;text-align:center}
+.subj-pill{display:flex;align-items:center;justify-content:center;text-align:center;min-height:76px;border-radius:8px;font-size:1rem;box-shadow:0 3px 0 #0002}
+.picked .grade-tabs{display:none}
+.v-menu .notebook-page{display:none}
+.v-subj .subject-nav-bar,.v-subj .notebook-banner{display:none}
+.v-subj .subject-block:not(.on){display:none}
+.back{display:none;gap:8px;padding:12px;justify-content:center;background:#f8fafc}
+.picked .back{display:flex}
+.back button{padding:8px 16px;border:2px solid #94a3b8;border-radius:10px;background:#fff;color:#1e293b;font-weight:700;cursor:pointer}
+.v-menu #toSubj{display:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <input type="radio" name="grade_nav" id="nav_g1" class="nav-radio">
+<input type="radio" name="grade_nav" id="nav_g2" class="nav-radio">
+<input type="radio" name="grade_nav" id="nav_g3" class="nav-radio">
+<input type="radio" name="grade_nav" id="nav_g4" class="nav-radio">
+<input type="radio" name="grade_nav" id="nav_g5" class="nav-radio">
+
+  <header id="header_bar">
+    <h1>كراس الامتحانات التفاعلية للمرحلة الابتدائية</h1>
+    <p>اختر السنة الدراسية لتتصفح كراسها الملون بجميع مواده</p>
+  </header>
+
+  <div class="grade-tabs">
+    <label for="nav_g1" class="grade-tab tab_g1">السنة الأولى ابتدائي</label>
+<label for="nav_g2" class="grade-tab tab_g2">السنة الثانية ابتدائي</label>
+<label for="nav_g3" class="grade-tab tab_g3">السنة الثالثة ابتدائي</label>
+<label for="nav_g4" class="grade-tab tab_g4">السنة الرابعة ابتدائي</label>
+<label for="nav_g5" class="grade-tab tab_g5">السنة الخامسة ابتدائي</label>
+
+  </div>
+
+  
+    <div class="grade-page" id="page_g1">
+      <div class="subject-nav-bar" style="background-color:#ffe4e6;border-bottom-color:#fecdd3;">
+        <span style="font-weight:700;color:#e11d48;margin-left:8px;">انتقل إلى المادة:</span>
+        <a href="#g1_subj_0" class="subj-pill" style="border-color:#e11d48;color:#e11d48;">اللغة العربية</a>
+<a href="#g1_subj_1" class="subj-pill" style="border-color:#e11d48;color:#e11d48;">الرياضيات</a>
+<a href="#g1_subj_2" class="subj-pill" style="border-color:#e11d48;color:#e11d48;">التربية العلمية</a>
+<a href="#g1_subj_3" class="subj-pill" style="border-color:#e11d48;color:#e11d48;">التربية الإسلامية والمدنية</a>
+
+      </div>
+
+      <div class="notebook-page" style="background-color:#fff1f2;background-image: linear-gradient(90deg, transparent 42px, #fb7185 42px, #fb7185 44px, transparent 44px), repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #fecdd3 31px, #fecdd3 32px);">
+        <div class="notebook-holes">
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+        </div>
+
+        <div class="notebook-banner" style="color:#e11d48;border-bottom-color:#e11d48;">
+          <h2>📓 كراس السنة الأولى ابتدائي</h2>
+        </div>
+
+        
+        <div class="subject-block" id="g1_subj_0">
+          <div class="subject-header" style="border-bottom-color:#e11d48;color:#e11d48;">
+            <span>📘 مادة اللغة العربية</span>
+            <span class="q-count-tag" style="background-color:#ffe4e6;color:#e11d48;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g1_0_0" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 1 • الحروف والحركات
+              </span>
+              <div class="question-title">ما هو الحرف الأول في كلمة (أَرْنَبٌ)؟</div>
+              <div class="options-list" id="opts_g1_0_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! كلمة أرنب تبدأ بحرف الألف المفتوح." onclick="checkAns(this, 'g1_0_0')">
+                  أَ (الألف)
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الباء هو الحرف الأخير في كلمة أرنب." onclick="checkAns(this, 'g1_0_0')">
+                  بٌ (الباء)
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الراء هو الحرف الثاني في الكلمة." onclick="checkAns(this, 'g1_0_0')">
+                  رْ (الراء)
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">انظر إلى بداية الكلمة من جهة اليمين.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_0_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g1_0_1" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 2 • الرصيد اللغوي
+              </span>
+              <div class="question-title">أيُّ كلمة من الكلمات التالية تدل على حيوان أليف؟</div>
+              <div class="options-list" id="opts_g1_0_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="رائع! القط حيوان أليف يعيش في المنزل." onclick="checkAns(this, 'g1_0_1')">
+                  قِطٌّ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الأسد حيوان مفترس يعيش في الغابة." onclick="checkAns(this, 'g1_0_1')">
+                  أَسَدٌ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="القلم أداة مدرسية وليس حيواناً." onclick="checkAns(this, 'g1_0_1')">
+                  قَلَمٌ
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">حيوان يعيش معنا في البيت ويحب الحليب.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_0_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g1_0_2" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 3 • التراكيب البسيطة
+              </span>
+              <div class="question-title">أكمل الجملة بالكلمة المناسبة: "..... الولدُ التفاحةَ"</div>
+              <div class="options-list" id="opts_g1_0_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! أكل الولد التفاحة جملة صحيحة ومفيدة." onclick="checkAns(this, 'g1_0_2')">
+                  أَكَلَ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الشرب يكون للسوائل مثل الماء والحليب." onclick="checkAns(this, 'g1_0_2')">
+                  شَرِبَ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="لا تناسب المعنى مع التفاحة." onclick="checkAns(this, 'g1_0_2')">
+                  نَامَ
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">ماذا نفعل بالتفاحة عندما نجوع؟</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_0_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g1_subj_1">
+          <div class="subject-header" style="border-bottom-color:#e11d48;color:#e11d48;">
+            <span>📘 مادة الرياضيات</span>
+            <span class="q-count-tag" style="background-color:#ffe4e6;color:#e11d48;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g1_1_0" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 1 • الأعداد والحساب
+              </span>
+              <div class="question-title">كم يساوي مجموع: 4 + 3 = ؟</div>
+              <div class="options-list" id="opts_g1_1_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="إجابة صحيحة! 4 + 3 = 7." onclick="checkAns(this, 'g1_1_0')">
+                  7
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="أعد الحساب بدقة، 4 + 2 تساوي 6." onclick="checkAns(this, 'g1_1_0')">
+                  6
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذا العدد أكبر بواحد من النتيجة الصحيحة." onclick="checkAns(this, 'g1_1_0')">
+                  8
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">استعمل أصابع يديك: 4 أصابع وأضف إليها 3 أصابع.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_1_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g1_1_1" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 2 • المقارنة والترتيب
+              </span>
+              <div class="question-title">ما هو العدد الأكبر من بين الأعداد التالية: (9 ، 15 ، 12)؟</div>
+              <div class="options-list" id="opts_g1_1_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! 15 هو أكبر عدد في هذه المجموعة." onclick="checkAns(this, 'g1_1_1')">
+                  15
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="15 أكبر من 12." onclick="checkAns(this, 'g1_1_1')">
+                  12
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="9 هو أصغر عدد هنا." onclick="checkAns(this, 'g1_1_1')">
+                  9
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">انظر إلى رقم العشرات والوحدات.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_1_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g1_1_2" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 3 • الأشكال الهندسية
+              </span>
+              <div class="question-title">كم ضلعاً يوجد للمثلث؟</div>
+              <div class="options-list" id="opts_g1_1_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! المثلث له 3 أضلاع و3 رؤوس." onclick="checkAns(this, 'g1_1_2')">
+                  3 أضلاع
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="المربع والمستطيل هما اللذان لهما 4 أضلاع." onclick="checkAns(this, 'g1_1_2')">
+                  4 أضلاع
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="لا يوجد شكل هندسي مغلق بضلعين." onclick="checkAns(this, 'g1_1_2')">
+                  ضلعان اثنان
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">اسمه مأخوذ من الرقم ثلاثة.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_1_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g1_subj_2">
+          <div class="subject-header" style="border-bottom-color:#e11d48;color:#e11d48;">
+            <span>📘 مادة التربية العلمية</span>
+            <span class="q-count-tag" style="background-color:#ffe4e6;color:#e11d48;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g1_2_0" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 1 • الحواس الخمس
+              </span>
+              <div class="question-title">بأي عضو من جسمنا نسمع الأصوات؟</div>
+              <div class="options-list" id="opts_g1_2_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! الأذن هي عضو حاسة السمع." onclick="checkAns(this, 'g1_2_0')">
+                  الأذن
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="العين هي عضو حاسة البصر (الرؤية)." onclick="checkAns(this, 'g1_2_0')">
+                  العين
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الأنف هو عضو حاسة الشم." onclick="checkAns(this, 'g1_2_0')">
+                  الأنف
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">توجد على جانبي الرأس.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_2_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g1_2_1" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 2 • النظافة والصحة
+              </span>
+              <div class="question-title">ماذا نفعل قبل تناول الطعام وبعده؟</div>
+              <div class="options-list" id="opts_g1_2_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! غسل اليدين يحمينا من الجراثيم والأمراض." onclick="checkAns(this, 'g1_2_1')">
+                  نغسل أيدينا بالماء والصابون
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="اللعب بالتراب يلوث اليدين بالجراثيم." onclick="checkAns(this, 'g1_2_1')">
+                  نلعب بالتراب
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="يجب غسل اليدين والأسنان أولاً." onclick="checkAns(this, 'g1_2_1')">
+                  ننام مباشرة
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">نستعمل الماء والصابون.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_2_1"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g1_subj_3">
+          <div class="subject-header" style="border-bottom-color:#e11d48;color:#e11d48;">
+            <span>📘 مادة التربية الإسلامية والمدنية</span>
+            <span class="q-count-tag" style="background-color:#ffe4e6;color:#e11d48;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g1_3_0" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 1 • الآداب الإسلامية
+              </span>
+              <div class="question-title">ماذا نقول قبل البدء في الأكل؟</div>
+              <div class="options-list" id="opts_g1_3_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="بارك الله فيك! نقول بسم الله ونأكل باليد اليمنى." onclick="checkAns(this, 'g1_3_0')">
+                  بِسْمِ اللهِ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="نقول الحمد لله بعد الانتهاء من الأكل." onclick="checkAns(this, 'g1_3_0')">
+                  الحَمْدُ للهِ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذه تحية الإسلام عند اللقاء." onclick="checkAns(this, 'g1_3_0')">
+                  السَّلامُ عَلَيْكُمْ
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">نذكر اسم الله تعالى.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_3_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g1_3_1" style="border-color:#fecdd3;">
+              <span class="topic-badge" style="background-color:#ffe4e6;color:#e11d48;border-color:#fecdd3;">
+                السؤال 2 • التربية المدنية
+              </span>
+              <div class="question-title">ما هي التحية الرسمية التي نحيي بها معلمنا وزملاءنا في المدرسة؟</div>
+              <div class="options-list" id="opts_g1_3_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! إنها أجمل تحية تنشر المحبة." onclick="checkAns(this, 'g1_3_1')">
+                  السلام عليكم ورحمة الله وبركاته
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="نقول وداعاً عند المغادرة." onclick="checkAns(this, 'g1_3_1')">
+                  وداعاً
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">تحية الإسلام الجميلة.</div>
+              </details>
+              <div class="feedback-box" id="fb_g1_3_1"></div>
+            </div>
+            
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="grade-page" id="page_g2">
+      <div class="subject-nav-bar" style="background-color:#fef3c7;border-bottom-color:#fde68a;">
+        <span style="font-weight:700;color:#d97706;margin-left:8px;">انتقل إلى المادة:</span>
+        <a href="#g2_subj_0" class="subj-pill" style="border-color:#d97706;color:#d97706;">اللغة العربية</a>
+<a href="#g2_subj_1" class="subj-pill" style="border-color:#d97706;color:#d97706;">الرياضيات</a>
+<a href="#g2_subj_2" class="subj-pill" style="border-color:#d97706;color:#d97706;">التربية العلمية</a>
+<a href="#g2_subj_3" class="subj-pill" style="border-color:#d97706;color:#d97706;">التربية الإسلامية والمدنية</a>
+
+      </div>
+
+      <div class="notebook-page" style="background-color:#fffbeb;background-image: linear-gradient(90deg, transparent 42px, #f59e0b 42px, #f59e0b 44px, transparent 44px), repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #fde68a 31px, #fde68a 32px);">
+        <div class="notebook-holes">
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+        </div>
+
+        <div class="notebook-banner" style="color:#d97706;border-bottom-color:#d97706;">
+          <h2>📓 كراس السنة الثانية ابتدائي</h2>
+        </div>
+
+        
+        <div class="subject-block" id="g2_subj_0">
+          <div class="subject-header" style="border-bottom-color:#d97706;color:#d97706;">
+            <span>📘 مادة اللغة العربية</span>
+            <span class="q-count-tag" style="background-color:#fef3c7;color:#d97706;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g2_0_0" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 1 • الظواهر النحوية
+              </span>
+              <div class="question-title">أكمل باسم الإشارة المناسب: "..... تلميذةٌ مجتهدةٌ"</div>
+              <div class="options-list" id="opts_g2_0_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! نستعمل (هذه) للمفرد المؤنث." onclick="checkAns(this, 'g2_0_0')">
+                  هَذِهِ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="(هذا) تستعمل للمفرد المذكر مثل: هذا تلميذ." onclick="checkAns(this, 'g2_0_0')">
+                  هَذَا
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="(هؤلاء) تستعمل للجمع." onclick="checkAns(this, 'g2_0_0')">
+                  هَؤُلاءِ
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">تلميذة اسم مفرد مؤنث.</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_0_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g2_0_1" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 2 • اللام الشمسية والقمرية
+              </span>
+              <div class="question-title">أي كلمة تحتوي على لام شمسية (تُكتب ولا تُنطق)؟</div>
+              <div class="options-list" id="opts_g2_0_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! اللام في كلمة الشمس تكتب ولا تنطق وحرف الشين مشدد." onclick="checkAns(this, 'g2_0_1')">
+                  الشَّمْسُ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="اللام في القمر لام قمرية تكتب وتنطق." onclick="checkAns(this, 'g2_0_1')">
+                  القَمَرُ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="اللام في البيت لام قمرية." onclick="checkAns(this, 'g2_0_1')">
+                  البَيْتُ
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">الحرف الذي بعد اللام يكون مشدداً.</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_0_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g2_0_2" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 3 • المفرد والجمع
+              </span>
+              <div class="question-title">ما هو جمع كلمة (كِتَابٌ)؟</div>
+              <div class="options-list" id="opts_g2_0_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! جمع كتاب هو كتب." onclick="checkAns(this, 'g2_0_2')">
+                  كُتُبٌ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="كتابان مثنى (يدل على اثنين فقط)." onclick="checkAns(this, 'g2_0_2')">
+                  كِتَابَانِ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="المكتبة هي المكان الذي نضع فيه الكتب." onclick="checkAns(this, 'g2_0_2')">
+                  مَكْتَبَةٌ
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">عندما يكون لدينا أكثر من كتابين.</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_0_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g2_subj_1">
+          <div class="subject-header" style="border-bottom-color:#d97706;color:#d97706;">
+            <span>📘 مادة الرياضيات</span>
+            <span class="q-count-tag" style="background-color:#fef3c7;color:#d97706;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g2_1_0" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 1 • الجمع والطرح
+              </span>
+              <div class="question-title">ما هو ناتج العملية: 45 + 23 = ؟</div>
+              <div class="options-list" id="opts_g2_1_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! 5+3=8 و 4+2=6، إذن الناتج 68." onclick="checkAns(this, 'g2_1_0')">
+                  68
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="أعد جمع الوحدات (5 + 3)." onclick="checkAns(this, 'g2_1_0')">
+                  67
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="أعد جمع العشرات (4 + 2)." onclick="checkAns(this, 'g2_1_0')">
+                  78
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">اجمع الوحدات مع الوحدات، ثم العشرات مع العشرات.</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_1_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g2_1_1" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 2 • الضعف والنصف
+              </span>
+              <div class="question-title">ما هو ضعف العدد 10؟</div>
+              <div class="options-list" id="opts_g2_1_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="رائع! ضعف 10 هو 20." onclick="checkAns(this, 'g2_1_1')">
+                  20
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="5 هو نصف العدد 10 وليس ضعفه." onclick="checkAns(this, 'g2_1_1')">
+                  5
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="إجابة غير صحيحة." onclick="checkAns(this, 'g2_1_1')">
+                  15
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">الضعف يعني جمع العدد مع نفسه (10 + 10).</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_1_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g2_1_2" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 3 • الزمن والساعة
+              </span>
+              <div class="question-title">كم يوماً يوجد في الأسبوع الواحد؟</div>
+              <div class="options-list" id="opts_g2_1_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! يتكون الأسبوع من 7 أيام." onclick="checkAns(this, 'g2_1_2')">
+                  7 أيام
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="5 أيام هي أيام الدراسة فقط، والأسبوع كامل 7 أيام." onclick="checkAns(this, 'g2_1_2')">
+                  5 أيام
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="غير صحيح." onclick="checkAns(this, 'g2_1_2')">
+                  10 أيام
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">ابدأ العد من يوم الأحد إلى يوم السبت.</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_1_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g2_subj_2">
+          <div class="subject-header" style="border-bottom-color:#d97706;color:#d97706;">
+            <span>📘 مادة التربية العلمية</span>
+            <span class="q-count-tag" style="background-color:#fef3c7;color:#d97706;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g2_2_0" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 1 • عالم النبات
+              </span>
+              <div class="question-title">ما هي أجزاء النبات الأخضر الأساسية؟</div>
+              <div class="options-list" id="opts_g2_2_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! هذه هي الأجزاء الرئيسية للنبات." onclick="checkAns(this, 'g2_2_0')">
+                  الجذور، الساق، والأوراق
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="النبات يحتاج أيضاً للساق والأوراق ليعيش." onclick="checkAns(this, 'g2_2_0')">
+                  الجذور فقط
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذه أجزاء الطيور وليست النباتات." onclick="checkAns(this, 'g2_2_0')">
+                  الأجنحة والريش
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">جزء تحت التربة وأجزاء فوق التربة.</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_2_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g2_2_1" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 2 • التغذية عند الحيوان
+              </span>
+              <div class="question-title">يُصنّف الخروف ضمن الحيوانات:</div>
+              <div class="options-list" id="opts_g2_2_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! الخروف يتغذى على العشب فهو حيوان عاشب." onclick="checkAns(this, 'g2_2_1')">
+                  العاشبة
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الحيوانات اللاحمة تأكل اللحم مثل الأسد والذئب." onclick="checkAns(this, 'g2_2_1')">
+                  اللاحمة
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">ماذا يأكل الخروف في المرعى؟</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_2_1"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g2_subj_3">
+          <div class="subject-header" style="border-bottom-color:#d97706;color:#d97706;">
+            <span>📘 مادة التربية الإسلامية والمدنية</span>
+            <span class="q-count-tag" style="background-color:#fef3c7;color:#d97706;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g2_3_0" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 1 • أركان الإسلام
+              </span>
+              <div class="question-title">كم عدد الصلوات المفروضة في اليوم والليلة؟</div>
+              <div class="options-list" id="opts_g2_3_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="بارك الله فيك! فرض الله علينا 5 صلوات في اليوم والليلة." onclick="checkAns(this, 'g2_3_0')">
+                  5 صلوات
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="غير صحيح، عددها 5 صلوات." onclick="checkAns(this, 'g2_3_0')">
+                  3 صلوات
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="غير صحيح." onclick="checkAns(this, 'g2_3_0')">
+                  7 صلوات
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">الفجر، الظهر، العصر، المغرب، العشاء.</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_3_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g2_3_1" style="border-color:#fde68a;">
+              <span class="topic-badge" style="background-color:#fef3c7;color:#d97706;border-color:#fde68a;">
+                السؤال 2 • التربية المدنية
+              </span>
+              <div class="question-title">من واجبي نحو الحديقة العامة أن:</div>
+              <div class="options-list" id="opts_g2_3_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! الحديقة ملك للجميع ويجب الحفاظ عليها." onclick="checkAns(this, 'g2_3_1')">
+                  أحافظ على نظافتها ولا أقطف أزهارها
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذا تصرف خاطئ يلوث البيئة." onclick="checkAns(this, 'g2_3_1')">
+                  أرمي الأوراق على الأرض
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">الحفاظ على نظافة وجمال المكان.</div>
+              </details>
+              <div class="feedback-box" id="fb_g2_3_1"></div>
+            </div>
+            
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="grade-page" id="page_g3">
+      <div class="subject-nav-bar" style="background-color:#d1fae5;border-bottom-color:#a7f3d0;">
+        <span style="font-weight:700;color:#059669;margin-left:8px;">انتقل إلى المادة:</span>
+        <a href="#g3_subj_0" class="subj-pill" style="border-color:#059669;color:#059669;">اللغة العربية</a>
+<a href="#g3_subj_1" class="subj-pill" style="border-color:#059669;color:#059669;">الرياضيات</a>
+<a href="#g3_subj_2" class="subj-pill" style="border-color:#059669;color:#059669;">التربية العلمية</a>
+<a href="#g3_subj_3" class="subj-pill" style="border-color:#059669;color:#059669;">التاريخ والجغرافيا</a>
+
+      </div>
+
+      <div class="notebook-page" style="background-color:#ecfdf5;background-image: linear-gradient(90deg, transparent 42px, #34d399 42px, #34d399 44px, transparent 44px), repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #a7f3d0 31px, #a7f3d0 32px);">
+        <div class="notebook-holes">
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+        </div>
+
+        <div class="notebook-banner" style="color:#059669;border-bottom-color:#059669;">
+          <h2>📓 كراس السنة الثالثة ابتدائي</h2>
+        </div>
+
+        
+        <div class="subject-block" id="g3_subj_0">
+          <div class="subject-header" style="border-bottom-color:#059669;color:#059669;">
+            <span>📘 مادة اللغة العربية</span>
+            <span class="q-count-tag" style="background-color:#d1fae5;color:#059669;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g3_0_0" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 1 • أقسام الكلمة
+              </span>
+              <div class="question-title">ما نوع كلمة (يَكْتُبُ) في جملة: "يَكْتُبُ التِّلمِيذُ الدَّرْسَ"؟</div>
+              <div class="options-list" id="opts_g3_0_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! (يكتب) فعل يدل على حدث يقع في الزمن الحاضر." onclick="checkAns(this, 'g3_0_0')">
+                  فعل مضارع
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="كلمة التلميذ هي الاسم، أما يكتب فهي فعل." onclick="checkAns(this, 'g3_0_0')">
+                  اسم إنسان
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="حروف الجر مثل: من، إلى، عن، على، في." onclick="checkAns(this, 'g3_0_0')">
+                  حرف جر
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">هل هي اسم أم فعل أم حرف؟</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_0_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g3_0_1" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 2 • التاء المفتوحة والمربوطة
+              </span>
+              <div class="question-title">لماذا كُتبت التاء مفتوحة في كلمة (بَنَاتٌ)؟</div>
+              <div class="options-list" id="opts_g3_0_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! تكتب التاء مفتوحة في آخر جمع المؤنث السالم." onclick="checkAns(this, 'g3_0_1')">
+                  لأنها جمع مؤنث سالم
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الاسم المفرد المؤنث تكتب تاؤه مربوطة مثل (مدرسة)." onclick="checkAns(this, 'g3_0_1')">
+                  لأنها اسم مفرد مؤنث
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="كلمة بنات اسم وليست فعلاً." onclick="checkAns(this, 'g3_0_1')">
+                  لأنها فعل
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">انظر إلى نوع الجمع في الكلمة.</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_0_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g3_0_2" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 3 • الضمائر المنفصلة
+              </span>
+              <div class="question-title">أكمل بالضمير المناسب: "..... يُحَافِظُونَ عَلَى نَظَافَةِ القِسْمِ"</div>
+              <div class="options-list" id="opts_g3_0_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="رائع! (هم) ضمير غائب للجمع المذكر." onclick="checkAns(this, 'g3_0_2')">
+                  هُمْ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="(هن) تستعمل للجمع المؤنث." onclick="checkAns(this, 'g3_0_2')">
+                  هُنَّ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="(هما) تستعمل للمثنى." onclick="checkAns(this, 'g3_0_2')">
+                  هُمَا
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">ضمير الغائب للجمع المذكر.</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_0_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g3_subj_1">
+          <div class="subject-header" style="border-bottom-color:#059669;color:#059669;">
+            <span>📘 مادة الرياضيات</span>
+            <span class="q-count-tag" style="background-color:#d1fae5;color:#059669;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g3_1_0" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 1 • الضرب
+              </span>
+              <div class="question-title">ما هو حاصل ضرب: 6 × 4 = ؟</div>
+              <div class="options-list" id="opts_g3_1_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! 6 × 4 = 24." onclick="checkAns(this, 'g3_1_0')">
+                  24
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="5 × 4 تساوي 20." onclick="checkAns(this, 'g3_1_0')">
+                  20
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="7 × 4 تساوي 28." onclick="checkAns(this, 'g3_1_0')">
+                  28
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">6 + 6 + 6 + 6</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_1_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g3_1_1" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 2 • القياس والأطوال
+              </span>
+              <div class="question-title">كم سنتيمتراً (cm) يوجد في 2 متر (2 m)؟</div>
+              <div class="options-list" id="opts_g3_1_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! 2 × 100 = 200 سنتيمتر." onclick="checkAns(this, 'g3_1_1')">
+                  200 cm
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="لقد ضربت في 10 بدلاً من 100." onclick="checkAns(this, 'g3_1_1')">
+                  20 cm
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذا يساوي 20 متراً." onclick="checkAns(this, 'g3_1_1')">
+                  2000 cm
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">كل 1 متر يساوي 100 سنتيمتر.</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_1_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g3_1_2" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 3 • الأعداد الكبيرة
+              </span>
+              <div class="question-title">ما هو رقم المئات في العدد (3542)؟</div>
+              <div class="options-list" id="opts_g3_1_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! 2 وحدات، 4 عشرات، 5 مئات، 3 آلاف." onclick="checkAns(this, 'g3_1_2')">
+                  5
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="3 هو رقم الآلاف." onclick="checkAns(this, 'g3_1_2')">
+                  3
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="4 هو رقم العشرات." onclick="checkAns(this, 'g3_1_2')">
+                  4
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">ابدأ من اليمين: وحدات، عشرات، مئات، آلاف.</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_1_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g3_subj_2">
+          <div class="subject-header" style="border-bottom-color:#059669;color:#059669;">
+            <span>📘 مادة التربية العلمية</span>
+            <span class="q-count-tag" style="background-color:#d1fae5;color:#059669;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g3_2_0" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 1 • التنفس عند الإنسان
+              </span>
+              <div class="question-title">ماذا يحدث للصدر أثناء عملية الشهيق؟</div>
+              <div class="options-list" id="opts_g3_2_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! في الشهيق يدخل الهواء الغني بالأكسجين ويرتفع الصدر." onclick="checkAns(this, 'g3_2_0')">
+                  يرتفع الصدر ويدخل الهواء إلى الرئتين
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذه عملية الزفير." onclick="checkAns(this, 'g3_2_0')">
+                  ينخفض الصدر ويخرج الهواء
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">خذ نفساً عميقاً ولاحظ حركة قفصك الصدري.</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_2_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g3_2_1" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 2 • حالات المادة
+              </span>
+              <div class="question-title">يتحول الماء السائل إلى جليد صلب بفعل:</div>
+              <div class="options-list" id="opts_g3_2_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! التجمد يحدث عند انخفاض درجة الحرارة إلى 0 درجة مئوية." onclick="checkAns(this, 'g3_2_1')">
+                  التبريد (انخفاض درجة الحرارة)
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="التسخين يحول الماء إلى بخار (التبخر)." onclick="checkAns(this, 'g3_2_1')">
+                  التسخين الشديد
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">نضعه في مجمد الثلاجة.</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_2_1"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g3_subj_3">
+          <div class="subject-header" style="border-bottom-color:#059669;color:#059669;">
+            <span>📘 مادة التاريخ والجغرافيا</span>
+            <span class="q-count-tag" style="background-color:#d1fae5;color:#059669;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g3_3_0" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 1 • التاريخ - أنواع الآثار
+              </span>
+              <div class="question-title">تُعتبر النقوش الصخرية والأدوات الحجرية القديمة من المصادر:</div>
+              <div class="options-list" id="opts_g3_3_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! هي آثار مادية ملموسة تدل على حياة الإنسان قديماً." onclick="checkAns(this, 'g3_3_0')">
+                  المادية (الأثرية)
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="المصادر الشفوية هي القصص والروايات المنقولة بالكلام." onclick="checkAns(this, 'g3_3_0')">
+                  الشفوية
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">أشياء ملموسة تركها الإنسان القديم.</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_3_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g3_3_1" style="border-color:#a7f3d0;">
+              <span class="topic-badge" style="background-color:#d1fae5;color:#059669;border-color:#a7f3d0;">
+                السؤال 2 • الجغرافيا - الاتجاهات
+              </span>
+              <div class="question-title">من أي جهة تشرق الشمس كل صباح؟</div>
+              <div class="options-list" id="opts_g3_3_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! تشرق الشمس من الشرق وتغرب في الغرب." onclick="checkAns(this, 'g3_3_1')">
+                  الشرق
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الغرب هو جهة غروب الشمس." onclick="checkAns(this, 'g3_3_1')">
+                  الغرب
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="إجابة غير صحيحة." onclick="checkAns(this, 'g3_3_1')">
+                  الشمال
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">تسمى جهة الشروق.</div>
+              </details>
+              <div class="feedback-box" id="fb_g3_3_1"></div>
+            </div>
+            
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="grade-page" id="page_g4">
+      <div class="subject-nav-bar" style="background-color:#dbeafe;border-bottom-color:#bfdbfe;">
+        <span style="font-weight:700;color:#2563eb;margin-left:8px;">انتقل إلى المادة:</span>
+        <a href="#g4_subj_0" class="subj-pill" style="border-color:#2563eb;color:#2563eb;">اللغة العربية</a>
+<a href="#g4_subj_1" class="subj-pill" style="border-color:#2563eb;color:#2563eb;">الرياضيات</a>
+<a href="#g4_subj_2" class="subj-pill" style="border-color:#2563eb;color:#2563eb;">التربية العلمية</a>
+<a href="#g4_subj_3" class="subj-pill" style="border-color:#2563eb;color:#2563eb;">التاريخ والجغرافيا</a>
+
+      </div>
+
+      <div class="notebook-page" style="background-color:#eff6ff;background-image: linear-gradient(90deg, transparent 42px, #f87171 42px, #f87171 44px, transparent 44px), repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #bfdbfe 31px, #bfdbfe 32px);">
+        <div class="notebook-holes">
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+        </div>
+
+        <div class="notebook-banner" style="color:#2563eb;border-bottom-color:#2563eb;">
+          <h2>📓 كراس السنة الرابعة ابتدائي</h2>
+        </div>
+
+        
+        <div class="subject-block" id="g4_subj_0">
+          <div class="subject-header" style="border-bottom-color:#2563eb;color:#2563eb;">
+            <span>📘 مادة اللغة العربية</span>
+            <span class="q-count-tag" style="background-color:#dbeafe;color:#2563eb;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g4_0_0" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 1 • الإعراب - الفاعل والمفعول به
+              </span>
+              <div class="question-title">ما إعراب كلمة (الدَّرْسَ) في جملة: "يَشْرَحُ المُعَلِّمُ الدَّرْسَ"؟</div>
+              <div class="options-list" id="opts_g4_0_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! الدرس هو الذي وقع عليه فعل الفاعل." onclick="checkAns(this, 'g4_0_0')">
+                  مفعول به منصوب وعلامة نصبه الفتحة الظاهرة
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="المعلم هو الفاعل المرفوع." onclick="checkAns(this, 'g4_0_0')">
+                  فاعل مرفوع بالضمة
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذه جملة فعلية تبدأ بفعل." onclick="checkAns(this, 'g4_0_0')">
+                  مبتدأ مرفوع
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">اسأل: ماذا يشرح المعلم؟</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_0_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g4_0_1" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 2 • الإملاء - الهمزة المتوسطة
+              </span>
+              <div class="question-title">لماذا كُتبت الهمزة المتوسطة على الألف في كلمة (رَأْسٌ)؟</div>
+              <div class="options-list" id="opts_g4_0_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! الفتحة أقوى من السكون فتناسبها الألف." onclick="checkAns(this, 'g4_0_1')">
+                  لأنها ساكنة وما قبلها مفتوح
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="لو كانت مكسورة لكتبت على النبرة." onclick="checkAns(this, 'g4_0_1')">
+                  لأنها مكسورة
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الحرف الذي قبلها (الراء) مفتوح." onclick="checkAns(this, 'g4_0_1')">
+                  لأن ما قبلها مضموم
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">قارن بين حركة الهمزة وحركة الحرف الذي قبلها.</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_0_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g4_0_2" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 3 • كان وأخواتها
+              </span>
+              <div class="question-title">أدخل (كان) على الجملة: "الجَوُّ جَمِيلٌ"، كيف تصبح؟</div>
+              <div class="options-list" id="opts_g4_0_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="رائع! اسم كان مرفوع (الجوُّ) وخبرها منصوب (جميلاً)." onclick="checkAns(this, 'g4_0_2')">
+                  كَانَ الجَوُّ جَمِيلاً
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="عكست الحركة الإعرابية." onclick="checkAns(this, 'g4_0_2')">
+                  كَانَ الجَوَّ جَمِيلٌ
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="يجب نصب الخبر بعد دخول كان." onclick="checkAns(this, 'g4_0_2')">
+                  كَانَ الجَوُّ جَمِيلٌ
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">كان ترفع المبتدأ وتنصب الخبر.</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_0_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g4_subj_1">
+          <div class="subject-header" style="border-bottom-color:#2563eb;color:#2563eb;">
+            <span>📘 مادة الرياضيات</span>
+            <span class="q-count-tag" style="background-color:#dbeafe;color:#2563eb;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g4_1_0" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 1 • الهندسة والمحيط
+              </span>
+              <div class="question-title">مستطيل طوله 8 cm وعرضه 4 cm، كم يبلغ محيطه؟</div>
+              <div class="options-list" id="opts_g4_1_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! (8 + 4) × 2 = 12 × 2 = 24 cm." onclick="checkAns(this, 'g4_1_0')">
+                  24 cm
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذا نصف المحيط فقط (الطول + العرض)." onclick="checkAns(this, 'g4_1_0')">
+                  12 cm
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="32 هي المساحة (8 × 4) وليست المحيط." onclick="checkAns(this, 'g4_1_0')">
+                  32 cm
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">محيط المستطيل = (الطول + العرض) × 2</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_1_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g4_1_1" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 2 • التحويلات
+              </span>
+              <div class="question-title">كم تساوي 3 كيلومترات (3 km) بالمتر (m)؟</div>
+              <div class="options-list" id="opts_g4_1_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! 3 × 1000 = 3000 متر." onclick="checkAns(this, 'g4_1_1')">
+                  3000 m
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="ضربت في 100 بدلاً من 1000." onclick="checkAns(this, 'g4_1_1')">
+                  300 m
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="ضربت في 10 بدلاً من 1000." onclick="checkAns(this, 'g4_1_1')">
+                  30 m
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">1 km = 1000 m</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_1_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g4_1_2" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 3 • القسمة
+              </span>
+              <div class="question-title">وزع أب 36 ديناراً بالتساوي على أبنائه الأربعة، كم يأخذ كل ابن؟</div>
+              <div class="options-list" id="opts_g4_1_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! 36 ÷ 4 = 9." onclick="checkAns(this, 'g4_1_2')">
+                  9 دنانير
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="8 × 4 = 32." onclick="checkAns(this, 'g4_1_2')">
+                  8 دنانير
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="7 × 4 = 28." onclick="checkAns(this, 'g4_1_2')">
+                  7 دنانير
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">ابحث عن العدد الذي نضربه في 4 يعطينا 36.</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_1_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g4_subj_2">
+          <div class="subject-header" style="border-bottom-color:#2563eb;color:#2563eb;">
+            <span>📘 مادة التربية العلمية</span>
+            <span class="q-count-tag" style="background-color:#dbeafe;color:#2563eb;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g4_2_0" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 1 • جسم الإنسان - الدوران
+              </span>
+              <div class="question-title">ما هو العضو المسؤول عن ضخ الدم إلى كافة أنحاء الجسم؟</div>
+              <div class="options-list" id="opts_g4_2_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! القلب يضخ الدم عبر الأوعية الدموية." onclick="checkAns(this, 'g4_2_0')">
+                  القلب
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الرئتان مسؤولتان عن التنفس والمبادلات الغازية." onclick="checkAns(this, 'g4_2_0')">
+                  الرئتان
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="المعدة مسؤولة عن الهضم." onclick="checkAns(this, 'g4_2_0')">
+                  المعدة
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">مضخة عضلية تنبض باستمرار في الصدر.</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_2_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g4_2_1" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 2 • عالم النبات
+              </span>
+              <div class="question-title">ماذا تمتص الجذور من التربة لتغذية النبات الأخضر؟</div>
+              <div class="options-list" id="opts_g4_2_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! تمتص الجذور الماء والأملاح المعدنية." onclick="checkAns(this, 'g4_2_1')">
+                  الماء والأملاح المعدنية
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الأوراق هي التي تمتص الضوء." onclick="checkAns(this, 'g4_2_1')">
+                  ضوء الشمس
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="تمتصه الأوراق من الهواء." onclick="checkAns(this, 'g4_2_1')">
+                  غاز ثنائي أكسيد الكربون
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">مواد سائلة ومعدنية موجودة في التربة.</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_2_1"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g4_subj_3">
+          <div class="subject-header" style="border-bottom-color:#2563eb;color:#2563eb;">
+            <span>📘 مادة التاريخ والجغرافيا</span>
+            <span class="q-count-tag" style="background-color:#dbeafe;color:#2563eb;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g4_3_0" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 1 • التاريخ - العصور التاريخية
+              </span>
+              <div class="question-title">بماذا يبدأ العصر التاريخي للإنسان؟</div>
+              <div class="options-list" id="opts_g4_3_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! اكتشاف الكتابة هو الفاصل بين عصور ما قبل التاريخ والعصور التاريخية." onclick="checkAns(this, 'g4_3_0')">
+                  باكتشاف الكتابة
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="اكتشاف النار كان في عصور ما قبل التاريخ." onclick="checkAns(this, 'g4_3_0')">
+                  باكتشاف النار
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">وسيلة لتدوين الأحداث اخترعها الإنسان حوالي 3200 ق.م.</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_3_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g4_3_1" style="border-color:#bfdbfe;">
+              <span class="topic-badge" style="background-color:#dbeafe;color:#2563eb;border-color:#bfdbfe;">
+                السؤال 2 • الجغرافيا - الخريطة
+              </span>
+              <div class="question-title">ما هو العنصر الذي يشرح معاني الرموز والألوان الموجودة على الخريطة؟</div>
+              <div class="options-list" id="opts_g4_3_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! مفتاح الخريطة يوضح دلالات الألوان والرموز." onclick="checkAns(this, 'g4_3_1')">
+                  مفتاح الخريطة
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="مقياس الرسم يوضح النسبة بين المسافة على الخريطة والواقع." onclick="checkAns(this, 'g4_3_1')">
+                  مقياس الرسم
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">يشبه المفتاح الذي يفتح لنا فهم الخريطة.</div>
+              </details>
+              <div class="feedback-box" id="fb_g4_3_1"></div>
+            </div>
+            
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="grade-page" id="page_g5">
+      <div class="subject-nav-bar" style="background-color:#ede9fe;border-bottom-color:#ddd6fe;">
+        <span style="font-weight:700;color:#7c3aed;margin-left:8px;">انتقل إلى المادة:</span>
+        <a href="#g5_subj_0" class="subj-pill" style="border-color:#7c3aed;color:#7c3aed;">اللغة العربية</a>
+<a href="#g5_subj_1" class="subj-pill" style="border-color:#7c3aed;color:#7c3aed;">الرياضيات</a>
+<a href="#g5_subj_2" class="subj-pill" style="border-color:#7c3aed;color:#7c3aed;">التربية العلمية</a>
+<a href="#g5_subj_3" class="subj-pill" style="border-color:#7c3aed;color:#7c3aed;">التاريخ والجغرافيا</a>
+
+      </div>
+
+      <div class="notebook-page" style="background-color:#f5f3ff;background-image: linear-gradient(90deg, transparent 42px, #a78bfa 42px, #a78bfa 44px, transparent 44px), repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #ddd6fe 31px, #ddd6fe 32px);">
+        <div class="notebook-holes">
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+        </div>
+
+        <div class="notebook-banner" style="color:#7c3aed;border-bottom-color:#7c3aed;">
+          <h2>📓 كراس السنة الخامسة ابتدائي</h2>
+        </div>
+
+        
+        <div class="subject-block" id="g5_subj_0">
+          <div class="subject-header" style="border-bottom-color:#7c3aed;color:#7c3aed;">
+            <span>📘 مادة اللغة العربية</span>
+            <span class="q-count-tag" style="background-color:#ede9fe;color:#7c3aed;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g5_0_0" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 1 • إنّ وأخواتها
+              </span>
+              <div class="question-title">ما إعراب كلمة (العِلْمَ) في جملة: "إِنَّ العِلْمَ نُورٌ"؟</div>
+              <div class="options-list" id="opts_g5_0_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! إنّ تنصب الاسم وترفع الخبر." onclick="checkAns(this, 'g5_0_0')">
+                  اسم إنّ منصوب وعلامة نصبه الفتحة الظاهرة
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="دخول (إنّ) غير حكم المبتدأ إلى اسم إنّ منصوب." onclick="checkAns(this, 'g5_0_0')">
+                  مبتدأ مرفوع
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="(نورٌ) هو خبر إنّ المرفوع." onclick="checkAns(this, 'g5_0_0')">
+                  خبر إنّ مرفوع
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">إنّ حرف نصب وتوكيد ينصب المبتدأ ويرفع الخبر.</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_0_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g5_0_1" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 2 • الصرف - الأفعال المعتلة
+              </span>
+              <div class="question-title">ما نوع الفعل المعتل (وَعَدَ)؟</div>
+              <div class="options-list" id="opts_g5_0_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! الفعل المثال هو ما كان أوله حرف علة." onclick="checkAns(this, 'g5_0_1')">
+                  فعل مثال
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الأجوف ما كان وسطه حرف علة مثل (قال)." onclick="checkAns(this, 'g5_0_1')">
+                  فعل أجوف
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الناقص ما كان آخره حرف علة مثل (سعى)." onclick="checkAns(this, 'g5_0_1')">
+                  فعل ناقص
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">حرف العلة (الواو) جاء في أول الفعل.</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_0_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g5_0_2" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 3 • الإعراب - الأفعال الخمسة
+              </span>
+              <div class="question-title">بماذا يُرفع الفعل المضارع إذا كان من الأفعال الخمسة مثل (يَعْمَلُونَ)؟</div>
+              <div class="options-list" id="opts_g5_0_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! ترفع الأفعال الخمسة بثبوت النون وتنصب وتجزم بحذفها." onclick="checkAns(this, 'g5_0_2')">
+                  بثبوت النون
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الضمة علامة رفع الفعل المضارع المفرد الصحيح الآخر." onclick="checkAns(this, 'g5_0_2')">
+                  بالضمة الظاهرة
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الواو ضمير متصل في محل رفع فاعل." onclick="checkAns(this, 'g5_0_2')">
+                  بالواو
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">انظر إلى الحرف الموجود في آخر الفعل.</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_0_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g5_subj_1">
+          <div class="subject-header" style="border-bottom-color:#7c3aed;color:#7c3aed;">
+            <span>📘 مادة الرياضيات</span>
+            <span class="q-count-tag" style="background-color:#ede9fe;color:#7c3aed;">3 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g5_1_0" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 1 • الأعداد العشرية والكسور
+              </span>
+              <div class="question-title">ما هو العدد العشري الذي يساوي الكسر (1/2)؟</div>
+              <div class="options-list" id="opts_g5_1_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! 1 ÷ 2 = 0.5." onclick="checkAns(this, 'g5_1_0')">
+                  0.5
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="0.25 يساوي الربع (1/4)." onclick="checkAns(this, 'g5_1_0')">
+                  0.25
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="0.2 يساوي الخمس (1/5)." onclick="checkAns(this, 'g5_1_0')">
+                  0.2
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">نصف الواحد الصحيح.</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_1_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g5_1_1" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 2 • التناسبية والنسبة المئوية
+              </span>
+              <div class="question-title">قميص ثمنه 1000 دينار، خُفّض سعره بنسبة 20%، كم تبلغ قيمة التخفيض؟</div>
+              <div class="options-list" id="opts_g5_1_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! (1000 × 20) ÷ 100 = 200 دينار." onclick="checkAns(this, 'g5_1_1')">
+                  200 دينار
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="800 دينار هو السعر الجديد بعد التخفيض، وليس قيمة التخفيض." onclick="checkAns(this, 'g5_1_1')">
+                  800 دينار
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="هذا تخفيض 2% وليس 20%." onclick="checkAns(this, 'g5_1_1')">
+                  20 ديناراً
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">احسب (1000 × 20) ÷ 100</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_1_1"></div>
+            </div>
+            
+            <div class="question-card" id="card_g5_1_2" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 3 • المساحات
+              </span>
+              <div class="question-title">مربع طول ضلعه 6 cm، كم تبلغ مساحته؟</div>
+              <div class="options-list" id="opts_g5_1_2">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! 6 × 6 = 36 سنتيمتراً مربعاً." onclick="checkAns(this, 'g5_1_2')">
+                  36 cm²
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="24 cm هو محيط المربع (6 × 4) وليس مساحته." onclick="checkAns(this, 'g5_1_2')">
+                  24 cm²
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="إجابة غير صحيحة." onclick="checkAns(this, 'g5_1_2')">
+                  12 cm²
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">مساحة المربع = الضلع × الضلع</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_1_2"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g5_subj_2">
+          <div class="subject-header" style="border-bottom-color:#7c3aed;color:#7c3aed;">
+            <span>📘 مادة التربية العلمية</span>
+            <span class="q-count-tag" style="background-color:#ede9fe;color:#7c3aed;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g5_2_0" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 1 • الكهرباء
+              </span>
+              <div class="question-title">في الدارة الكهربائية البسيطة، ما هي وظيفة القاطعة؟</div>
+              <div class="options-list" id="opts_g5_2_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! القاطعة تتحكم في مرور التيار الكهربائي أو قطعه." onclick="checkAns(this, 'g5_2_0')">
+                  التحكم في فتح وغلق الدارة الكهربائية
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="البطارية (العمود الكهربائي) هي التي تولد الكهرباء." onclick="checkAns(this, 'g5_2_0')">
+                  توليد الكهرباء
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="المصباح هو الذي يضيء." onclick="checkAns(this, 'g5_2_0')">
+                  الإضاءة
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">نستعملها لإشعال أو إطفاء المصباح.</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_2_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g5_2_1" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 2 • التغذية عند النبات
+              </span>
+              <div class="question-title">ما اسم العملية التي يصنع بها النبات الأخضر غذاءه بوجود الضوء؟</div>
+              <div class="options-list" id="opts_g5_2_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="ممتاز! التركيب الضوئي هو عملية صنع المادة العضوية." onclick="checkAns(this, 'g5_2_1')">
+                  التركيب الضوئي
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="الانتاش هو بداية نمو البذرة لتعطي نبيتة." onclick="checkAns(this, 'g5_2_1')">
+                  الانتاش
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">تتم في الأوراق الخضراء بوجود اليخضور والضوء.</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_2_1"></div>
+            </div>
+            
+        </div>
+        
+        <div class="subject-block" id="g5_subj_3">
+          <div class="subject-header" style="border-bottom-color:#7c3aed;color:#7c3aed;">
+            <span>📘 مادة التاريخ والجغرافيا</span>
+            <span class="q-count-tag" style="background-color:#ede9fe;color:#7c3aed;">2 أسئلة</span>
+          </div>
+          
+            <div class="question-card" id="card_g5_3_0" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 1 • التاريخ - المعالم التاريخية
+              </span>
+              <div class="question-title">يُعتبر قصر الحمراء وآثار تيمقاد من المعالم:</div>
+              <div class="options-list" id="opts_g5_3_0">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="أحسنت! هي شواهد حضارية وتاريخية هامة." onclick="checkAns(this, 'g5_3_0')">
+                  الأثرية والتاريخية
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="المعالم الطبيعية مثل الجبال والشلالات التي لم يصنعها الإنسان." onclick="checkAns(this, 'g5_3_0')">
+                  الطبيعية
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">مبانٍ تاريخية قديمة شيدها الإنسان.</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_3_0"></div>
+            </div>
+            
+            <div class="question-card" id="card_g5_3_1" style="border-color:#ddd6fe;">
+              <span class="topic-badge" style="background-color:#ede9fe;color:#7c3aed;border-color:#ddd6fe;">
+                السؤال 2 • الجغرافيا - التضاريس والمناخ
+              </span>
+              <div class="question-title">أي مناخ يسود في المناطق الجنوبية الكبرى ذات الكثبان الرملية؟</div>
+              <div class="options-list" id="opts_g5_3_1">
+                
+                <button type="button" class="option-btn" data-correct="1" data-reason="صحيح! المناخ الصحراوي يتميز بالحرارة والجفاف وندرة الأمطار." onclick="checkAns(this, 'g5_3_1')">
+                  المناخ الصحراوي
+                </button>
+                
+                <button type="button" class="option-btn" data-correct="0" data-reason="يسود في المناطق الساحلية الشمالية." onclick="checkAns(this, 'g5_3_1')">
+                  مناخ البحر الأبيض المتوسط
+                </button>
+                
+              </div>
+              <details class="hint-details">
+                <summary class="hint-summary">💡 إظهار تلميح المساعدة</summary>
+                <div class="hint-content">مناخ حار وجاف صيفاً وقليل الأمطار.</div>
+              </details>
+              <div class="feedback-box" id="fb_g5_3_1"></div>
+            </div>
+            
+        </div>
+        
+      </div>
+    </div>
+    
+</div>
+
+<script>
+  function checkAns(btn, qUid) {
+    var optsContainer = document.getElementById("opts_" + qUid);
+    var fbBox = document.getElementById("fb_" + qUid);
+    if (!optsContainer || !fbBox) return;
+
+    var allBtns = optsContainer.querySelectorAll(".option-btn");
+    var isCorrect = btn.getAttribute("data-correct") === "1";
+    var reason = btn.getAttribute("data-reason");
+
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns[i].disabled = true;
+      if (allBtns[i].getAttribute("data-correct") === "1") {
+        allBtns[i].classList.add("correct");
+      }
+    }
+
+    if (!isCorrect) {
+      btn.classList.add("incorrect");
+      fbBox.className = "feedback-box incorrect";
+    } else {
+      fbBox.className = "feedback-box correct";
+    }
+    fbBox.textContent = reason;
+  }
+</script>
+<script>
+(function(){
+ var box=document.querySelector('.container');
+ var bar=document.createElement('div');bar.className='back';
+ bar.innerHTML='<button type="button" id="toSubj">➡ المواد</button><button type="button" id="toYears">📚 السنوات</button>';
+ box.appendChild(bar);
+ function flip(){
+  scrollTo(0,0);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!box.animate)return;
+  box.animate([{transform:'perspective(1600px) rotateY(75deg)',opacity:.3},{transform:'perspective(1600px) rotateY(0)',opacity:1}],{duration:550,easing:'ease-out'});
+ }
+ function view(v){box.classList.remove('v-menu','v-subj');if(v)box.classList.add(v);box.classList.toggle('picked',!!v);flip()}
+ document.querySelectorAll('.nav-radio').forEach(function(r){r.addEventListener('change',function(){view('v-menu')})});
+ document.querySelectorAll('.subj-pill').forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();
+  document.querySelectorAll('.subject-block').forEach(function(b){b.classList.toggle('on','#'+b.id===a.getAttribute('href'))});
+  view('v-subj');
+ })});
+ document.getElementById('toSubj').onclick=function(){view('v-menu')};
+ document.getElementById('toYears').onclick=function(){document.querySelectorAll('.nav-radio').forEach(function(r){r.checked=false});view('')};
+ // خلط ترتيب الأجوبة
+ document.querySelectorAll('.options-list').forEach(function(l){
+  Array.from(l.children).map(function(c){return [Math.random(),c]}).sort(function(a,b){return a[0]-b[0]}).forEach(function(p){l.appendChild(p[1])});
+ });
+})();
+</script>
+</body>
+</html>
