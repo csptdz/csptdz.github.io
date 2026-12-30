@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رياضيات شهادة التعليم المتوسط - نماذج</title>
+<style>
+body{margin:0;padding:10px;background:#e2e8f0;color:#1e293b;font:17px/32px Tahoma,sans-serif}
+main{max-width:680px;margin:auto;padding:14px 38px 30px 14px;border-radius:8px;background:linear-gradient(to left,#0000 28px,#e11d4899 28px 30px,#0000 30px),repeating-linear-gradient(#0000 0 31px,#3b82f640 31px 32px),#fffefa}
+input,button{font:inherit;width:100%;box-sizing:border-box;border:2px solid #94a3b8;border-radius:8px;background:#fff;color:inherit;margin-top:4px}
+#time{position:sticky;top:0;background:#1e293b;color:#fff;text-align:center}
+.ok{background:#dcfce7}.no{background:#fee2e2}h3{color:#1d4ed8}
+</style>
+</head>
+<body>
+<main><h2>📐 رياضيات شهادة التعليم المتوسط</h2><div id="app"></div><p><a href="./">العودة إلى المتجر</a></p></main>
+<script>
+const app=document.getElementById('app');let s,timer;
+const rnd=n=>{s=(s*48271)%2147483647;return 1+s%n};
+const pick=a=>a[rnd(a.length)-1];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const M=t=>`<bdi dir="ltr">${t}</bdi>`;
+// كل تمرين: [العنوان، النقاط، [[السؤال، الجواب]...]]
+function paper(n){
+ s=n*7919;for(let i=0;i<5;i++)rnd(9);
+ const g=pick([3,4,6,7,9,11,13]),p=pick([5,7,11]),q=pick([2,3,4,13]);
+ const m=rnd(3)+3,k=rnd(3)+5,l=rnd(3),c=rnd(7)+1;
+ const a=rnd(4)+1,r=rnd(5),b=a*r;
+ const [sn,sd]=pick([[3,4],[2,3],[3,5],[4,5]]),t=rnd(3)+1,u=rnd(t);
+ const x=rnd(4),y=rnd(3)-2,dx=rnd(3)+1,dy=rnd(3),sq=rnd(2)==1,h=sq?1:2;
+ const A=[x,y],B=[x+dx,y+dy],C=[B[0]-h*dy,B[1]+h*dx],D=[x-h*dy,y+h*dx];
+ const L=pick([60,90,120]),W=pick([30,40,50]),pc=pick([20,25]);
+ const [mn,md]=pick([[2,3],[3,5],[1,4],[3,4]]),w=rnd(5)+5;
+ return [
+ ["التمرين الأول: الأعداد والجذور",3,[
+  [`احسب ${M(`PGCD(${g*p} ; ${g*q})`)}`,gcd(g*p,g*q)],
+  [`اكتب ${M(`√${3*m*m} − √${3*l*l} + √${3*k*k}`)} على الشكل ${M('a√3')} ، ما قيمة a؟`,m-l+k],
+  [`بعد جعل المقام ناطقًا: ${M(`(√5 + ${c}) / √5 = (5 + k√5) / 5`)} ، ما قيمة k؟`,c]]],
+ ["التمرين الثاني: الحساب الحرفي",3,[
+  [`انشر وبسّط ${M(`E = (${a}x + ${b})² − ${2*a}x(${a}x + ${b})`)} على الشكل ${M('α − βx²')}. قيمة α؟`,b*b],
+  ["قيمة β؟",a*a],
+  [`حل ${M(`(${b} − ${a}x)(${a}x + ${b}) = 0`)}. ما الحل الموجب؟`,r]]],
+ ["التمرين الثالث: المثلثات وطالس",2,[
+  [`EFG مثلث قائم في E حيث ${M(`GF = ${sd*t} cm`)} و ${M(`sin EGF = ${sn}/${sd}`)}. احسب EF`,sn*t],
+  [`M من [GF] و N من [EF] حيث (MN) عمودي على (EF) و ${M(`FN = ${sn*u} cm`)}. احسب FM`,sd*u]]],
+ ["التمرين الرابع: المعالم والأشعة",4,[
+  [`في معلم متعامد ومتجانس: ${M(`A(${A}) ، B(${B}) ، C(${C}) ، D(${D})`)}. فاصلة الشعاع AB؟`,dx],
+  ["ترتيب الشعاع AB؟",dy],
+  [`احسب ${M('AC²')}`,(dx*dx+dy*dy)*(1+h*h)],
+  ["ما نوع الرباعي ABCD؟ (أدق تسمية)",sq?"مربع":"مستطيل"]]],
+ ["الوضعية الإدماجية",8,[
+  [`ورشة ABCD مستطيلة: ${M(`AB = DC = ${L} m`)} و ${M(`AD = ${W} m`)}. النقطة M من [DC] حيث ${M('DM = x')}. الإدارة هي المثلث ADM (مساحته S₁) والإنتاج هو الباقي (S₂).<br>إذا كانت ${M('S₁ = k·x')} فما قيمة k؟`,W/2],
+  [`احسب S₂ من أجل ${M('x = 10')}`,L*W-5*W],
+  [`ما أكبر قيمة لـ x حتى لا تتجاوز S₁ نسبة ${pc}% من S₂؟`,pc==20?L/3:2*L/5],
+  [`يعمل بالورشة ${(mn+md)*w} عاملًا، وعدد الرجال يساوي ${M(`${mn}/${md}`)} من عدد النساء. عدد الرجال؟`,mn*w],
+  ["عدد النساء؟",md*w]]]];
+}
+function el(tag,html){const e=document.createElement(tag);e.innerHTML=html;app.append(e);return e}
+function home(){
+ clearInterval(timer);app.innerHTML='<p>اختر نموذجًا. المدة ساعتان.</p>';
+ for(let n=1;n<=20;n++)el('button','📝 النموذج '+n).onclick=()=>start(n);
+}
+function start(n){
+ app.innerHTML='';const time=el('div','');time.id='time';
+ const list=paper(n).map(([title,pts,qs])=>{el('h3',`${title} (${pts} نقاط)`);return{title,pts,qs:qs.map(([q,r])=>{el('p',q);const i=el('input','');i.dir='auto';return{q,r:String(r),i}})}});
+ let left=7200;
+ const submit=()=>{
+  clearInterval(timer);app.innerHTML='';let total=0;
+  list.forEach(ex=>{el('h3',ex.title);ex.qs.forEach(o=>{
+   const v=o.i.value.trim().replace('−','-').replace(/^ال/,''),ok=v!==''&&(v==o.r||'ال'+v==o.r||Number(v)==Number(o.r));
+   if(ok)total+=ex.pts/ex.qs.length;
+   el('p',`${o.q}<br>${ok?'✅':'❌'} الجواب: <bdi>${o.r}</bdi>`).className=ok?'ok':'no';
+  })});
+  el('h2',`العلامة: ${Math.round(total*4)/4} / 20`);el('button','نماذج أخرى').onclick=home;scrollTo(0,0);
+ };
+ el('button','📤 تسليم الورقة').onclick=submit;
+ const show=()=>time.textContent=`⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ show();timer=setInterval(()=>{left--;show();if(left<=0)submit()},1000);scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>

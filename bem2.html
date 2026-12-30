@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان تجريبي - شهادة التعليم المتوسط</title>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:10px;background:#e2e8f0;color:#1e293b;font:16px/32px "Playpen Sans Arabic",Tahoma,cursive}
+main{max-width:680px;margin:auto;padding:14px 40px 30px 14px;border-radius:8px;box-shadow:0 10px 24px #0003;
+background:linear-gradient(to left,#0000 30px,#e11d4899 30px 32px,#0000 32px),repeating-linear-gradient(#0000 0 31px,#3b82f640 31px 32px),#fffefa}
+h1{font-size:1.2rem;text-align:center}
+input,textarea,button{font:inherit;box-sizing:border-box;width:100%;border:2px solid #94a3b8;border-radius:8px;padding:4px 8px;background:#fff;color:inherit}
+button{margin-top:10px;cursor:pointer}
+#time{position:sticky;top:0;background:#1e293b;color:#fff;text-align:center;border-radius:8px}
+#time{z-index:2}h3{color:#1d4ed8}.ok{background:#dcfce7}.no{background:#fee2e2}
+</style>
+</head>
+<body>
+<main><h1>🎓 امتحان تجريبي لشهادة التعليم المتوسط</h1><div id="app"></div><p style="text-align:center"><a href="./">العودة إلى المتجر</a></p></main>
+<script>
+// q: سؤال=جواب (البدائل بـ /) ، fix: الخطأ مكتوب {خطأ>صواب} ، mem: عناصر الذاكرة ، open: [سؤال الفهم، جواب نموذجي]
+const E={
+"اللغة العربية":{},
+"الرياضيات":{},
+"الفيزياء":{q:["ما وحدة القوة؟=نيوتن/النيوتن","مقاومة 20 أوم يمر بها 0.5 أمبير، ما التوتر بالفولط؟=10","ثقل جسم كتلته 5 kg (g=10) بالنيوتن=50","ما رمز عنصر الصوديوم؟=Na","ما إشارة شحنة الإلكترون؟=سالبة/سالب","ما تواتر تيار القطاع في الجزائر بالهرتز؟=50"],
+fix:"يُقاس التوتر الكهربائي بجهاز {الأمبيرمتر>الفولطمتر} الذي يربط على {التسلسل>التفرع} ووحدته {الأوم>الفولط}",mem:"ذرة شاردة محلول ناقل مولد قاطعة",open:["ما دور القاطع التفاضلي والمأخذ الأرضي في المنزل؟","يحميان الأشخاص: يتسرب التيار إلى الأرض فيقطع القاطع التفاضلي الدارة."]},
+"علوم الطبيعة والحياة":{q:["ما اسم الخلية العصبية؟=العصبون/عصبون","ما الكريات التي تدافع عن الجسم؟=البيضاء/الكريات البيضاء/الكريات الدموية البيضاء","ما أنزيم اللعاب الذي يهضم النشاء؟=الأميلاز/أميلاز","ما رمز الجزيء الحامل للمعلومة الوراثية؟=ADN","كم عدد صبغيات الخلية الجسمية عند الإنسان؟=46","ما الحقن الوقائي الذي يكسب مناعة طويلة؟=اللقاح/التلقيح"],
+fix:"يُمتص الغلوكوز في {المعدة>المعي} الدقيق، وتنقل الكريات {البيضاء>الحمراء} الأكسجين، وتصفي {الرئة>الكلية} الدم.",mem:"مستقبل حسي مركز عضلة ناقل دماغ",open:["ما الفرق بين اللقاح والمصل؟","اللقاح وقائي يعطي مناعة بطيئة دائمة، والمصل علاجي سريع ومؤقت."]},
+"التاريخ والجغرافيا":{q:["سنة اندلاع الثورة التحريرية=1954","سنة انعقاد مؤتمر الصومام=1956","سنة تأسيس الحكومة المؤقتة=1958","من أول رئيس للحكومة المؤقتة؟=فرحات عباس","ما المدينة التي وقعت بها اتفاقيات وقف القتال سنة 1962؟=إيفيان/ايفيان","ما الإقليم الذي يغطي معظم مساحة الجزائر؟=الصحراء/الصحراوي"],
+fix:"وقعت مجازر 8 ماي {1954>1945} ، واسترجعت الجزائر استقلالها في 5 {جوان>جويلية} {1961>1962}",mem:"سطيف قالمة خراطة الأوراس الصومام إيفيان",open:["ما أهمية مؤتمر الصومام بالنسبة للثورة؟","نظّم الثورة سياسيًا وعسكريًا، وأنشأ مؤسسات قيادية ووحّد العمل."]},
+"التربية الإسلامية":{q:["كم عدد أركان الإيمان؟=6/ستة","ما أول سورة نزلت منها آيات؟=العلق/سورة العلق","في أي سنة هجرية وقعت غزوة بدر؟=2","في أي غار نزل الوحي؟=حراء/غار حراء","ما الركن الذي يُدفع فيه جزء من المال للفقراء؟=الزكاة","في أي شهر فرض الصيام؟=رمضان"],
+fix:"الصلوات المفروضة {أربع>خمس} ، ويتوجه المسلم فيها نحو {المدينة>الكعبة} ، ويؤدى الحج في شهر {شوال>ذي} الحجة.",mem:"الصدق الأمانة الصبر الشكر العفو الإحسان",open:["ما أثر الأمانة على الفرد والمجتمع؟","تكسب الفرد رضا الله وثقة الناس، وتنشر الأمن وتحفظ الحقوق."]},
+"التربية المدنية":{q:["ما القانون الأسمى في الدولة؟=الدستور","كم غرفة في البرلمان الجزائري؟=2/غرفتان","كم عدد السلطات الأساسية في الدولة؟=3/ثلاث","من ينتخبه الشعب لرئاسة الدولة؟=رئيس الجمهورية","ما الغرفة الثانية إلى جانب المجلس الشعبي الوطني؟=مجلس الأمة","ما المجلس المنتخب على مستوى الولاية؟=المجلس الشعبي الولائي"],
+fix:"تصدر السلطة {التنفيذية>التشريعية} القوانين بالتصويت، وتفصل السلطة {التشريعية>القضائية} في النزاعات.",mem:"حرية عدالة مساواة مواطنة واجب حق",open:["لماذا يعد الانتخاب حقًا وواجبًا؟","حق لأنه يتيح اختيار الممثلين، وواجب لأنه مشاركة في تسيير شؤون الوطن."]},
+"Français":{q:["Participe passé de « prendre »=pris","Le contraire de « augmenter »=diminuer","Futur : Nous (aller)=irons/nous irons","Conditionnel présent : Je (vouloir)=voudrais/je voudrais","Le pluriel de « journal »=journaux/des journaux","Quel auxiliaire forme la voix passive ?=être/etre"],
+fix:"Les élèves {va>vont} à l’école. Ils {a>ont} des livres {neuf>neufs}.",mem:"pollution nature protéger déchets recycler forêt",open:["Pourquoi faut-il protéger l’environnement ?","Pour préserver la santé et les ressources des générations futures."]},
+"English":{q:["Past of « teach »=taught","Comparative of « good »=better","If it rains, we ___ (stay) at home.=will stay","Opposite of « cheap »=expensive","Plural of « child »=children","Past participle of « write »=written"],
+fix:"My brother {go>goes} to school every day. Yesterday he {buyed>bought} two {book>books}.",mem:"science invention computer scientist discovery future",open:["How can the Internet help pupils?","It helps them find information, learn languages and share work."]}
+};
+const app=document.getElementById('app');
+const norm=t=>t.trim().toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/[’']/g,"'").replace(/[.،؟!]+$/,'').replace(/\s+/g,' ');
+const strict=t=>t.replace(/[\u064B-\u0652.،,]/g,'');
+let k,x,timer,done={};
+function el(tag,html,box=app){const e=document.createElement(tag);e.innerHTML=html;box.append(e);return e}
+function home(){
+ clearInterval(timer);app.innerHTML='<p>اختر المادة. لكل مادة مؤقتها. لا يظهر التصحيح إلا بعد التسليم.</p>';
+ for(const s in E)el('button',s+(s in done?` — ${done[s]}/20`:'')).onclick=()=>s=='اللغة العربية'||PAPERS[s]?arabic(s):s=='الرياضيات'?mathHome():memory(s);
+ const v=Object.values(done);if(v.length)el('h3',`معدلك (دون معاملات): ${(v.reduce((a,b)=>a+b)/v.length).toFixed(2)}/20`);
+}
+function memory(s){
+ k=s;x=E[s];let n=20;
+ app.innerHTML=`<h3>🧠 اختبار الذاكرة: احفظ خلال <b id="n">20</b> ثانية</h3><h2 dir="auto">${x.mem}</h2>`;
+ clearInterval(timer);timer=setInterval(()=>{document.getElementById('n').textContent=--n;if(!n){clearInterval(timer);exam()}},1000);
+}
+function exam(){
+ app.innerHTML=`<div id="time"></div><h3>${k}</h3>`;
+ el('p','<b>1) أجب كتابةً</b>');
+ const ans=x.q.map(l=>{const i=l.lastIndexOf('='),q=l.slice(0,i);el('p',`<bdi>${q}</bdi>`);return{q,r:l.slice(i+1),i:el('input','')}});
+ el('p','<b>2) صحح الأخطاء في الفقرة</b> (دون إضافة أو حذف كلمات)');
+ const t=el('textarea','');t.rows=5;t.dir='auto';t.value=x.fix.replace(/\{(.*?)>.*?\}/g,'$1');
+ el('p','<b>3) اكتب ما حفظته في اختبار الذاكرة</b>');const m=el('input','');
+ el('p',`<b>4) سؤال الفهم:</b> <bdi>${x.open[0]}</bdi>`);const o=el('textarea','');o.rows=4;o.dir='auto';
+ let left=1800;
+ const submit=()=>{clearInterval(timer);correct(ans,t.value,m.value,o.value)};
+ el('button','📤 تسليم الورقة').onclick=submit;
+ const show=()=>document.getElementById('time').textContent=`⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ show();timer=setInterval(()=>{left--;show();if(left<=0)submit()},1000);
+}
+function correct(ans,text,mem,open){
+ app.innerHTML='<h3>التصحيح</h3>';let good=0;
+ ans.forEach(a=>{const ok=a.r.split('/').some(r=>norm(r)==norm(a.i.value));if(ok)good++;
+  el('p',`<bdi>${a.q}</bdi><br>${ok?'✅':'❌'} <bdi>${a.r.split('/')[0]}</bdi>`).className=ok?'ok':'no'});
+ // تقارن كل كلمة خاطئة بالكلمة التي في نفس الموضع
+ const words=strict(text.replace(/ ،/g,"")).trim().split(/\s+/);let pos=0,errs=0,fixed=0;
+ x.fix.replace(/ ،/g,"").split(/\s+/).forEach(w=>{const c=w.match(/\{.*?>(.*?)\}/);if(c){errs++;if(words[pos]==strict(c[1]))fixed++}pos++});
+ el('p',`تصحيح الفقرة: ${fixed} من ${errs}<br><bdi>${x.fix.replace(/\{.*?>(.*?)\}/g,'<b>$1</b>')}</bdi>`);
+ const items=x.mem.split(' '),said=norm(mem).split(/[\s,،]+/),rec=items.filter(w=>said.includes(norm(w))).length;
+ el('p',`الذاكرة: ${rec} من ${items.length} — <bdi>${x.mem}</bdi>`);
+ const base=good/ans.length*10+fixed/errs*4+rec/items.length*3;
+ el('p',`<b>جوابك:</b> <bdi id="mine"></bdi><br><b>الجواب النموذجي:</b> <bdi>${x.open[1]}</bdi><br>قيّم جوابك بصدق (أو اطلب من الأستاذ):`);
+ document.getElementById('mine').textContent=open||'—';
+ [["كامل",3],["ناقص",1.5],["خاطئ",0]].forEach(([n,p])=>el('button',n).onclick=()=>{
+  const g=Math.round((base+p)*4)/4;done[k]=g;home();
+  el('h3',`علامتك في ${k}: ${g}/20 ${g>=10?'✅':'💪 راجع وأعد المحاولة'}`);
+ });
+}
+const mathHome=(back=>{
+let s,timer;
+const rnd=n=>{s=(s*48271)%2147483647;return 1+s%n};
+const pick=a=>a[rnd(a.length)-1];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const M=t=>`<bdi dir="ltr">${t}</bdi>`;
+// كل تمرين: [العنوان، النقاط، [[السؤال، الجواب]...]]
+function paper(n){
+ s=n*7919;for(let i=0;i<5;i++)rnd(9);
+ const g=pick([3,4,6,7,9,11,13]),p=pick([5,7,11]),q=pick([2,3,4,13]);
+ const m=rnd(3)+3,k=rnd(3)+5,l=rnd(3),c=rnd(7)+1;
+ const a=rnd(4)+1,r=rnd(5),b=a*r;
+ const [sn,sd]=pick([[3,4],[2,3],[3,5],[4,5]]),t=rnd(3)+1,u=rnd(t);
+ const x=rnd(4),y=rnd(3)-2,dx=rnd(3)+1,dy=rnd(3),sq=rnd(2)==1,h=sq?1:2;
+ const A=[x,y],B=[x+dx,y+dy],C=[B[0]-h*dy,B[1]+h*dx],D=[x-h*dy,y+h*dx];
+ const L=pick([60,90,120]),W=pick([30,40,50]),pc=pick([20,25]);
+ const [mn,md]=pick([[2,3],[3,5],[1,4],[3,4]]),w=rnd(5)+5;
+ return [
+ ["التمرين الأول: الأعداد والجذور",3,[
+  [`احسب ${M(`PGCD(${g*p} ; ${g*q})`)}`,gcd(g*p,g*q)],
+  [`اكتب ${M(`√${3*m*m} − √${3*l*l} + √${3*k*k}`)} على الشكل ${M('a√3')} ، ما قيمة a؟`,m-l+k],
+  [`بعد جعل المقام ناطقًا: ${M(`(√5 + ${c}) / √5 = (5 + k√5) / 5`)} ، ما قيمة k؟`,c]]],
+ ["التمرين الثاني: الحساب الحرفي",3,[
+  [`انشر وبسّط ${M(`E = (${a}x + ${b})² − ${2*a}x(${a}x + ${b})`)} على الشكل ${M('α − βx²')}. قيمة α؟`,b*b],
+  ["قيمة β؟",a*a],
+  [`حل ${M(`(${b} − ${a}x)(${a}x + ${b}) = 0`)}. ما الحل الموجب؟`,r]]],
+ ["التمرين الثالث: المثلثات وطالس",2,[
+  [`EFG مثلث قائم في E حيث ${M(`GF = ${sd*t} cm`)} و ${M(`sin EGF = ${sn}/${sd}`)}. احسب EF`,sn*t],
+  [`M من [GF] و N من [EF] حيث (MN) عمودي على (EF) و ${M(`FN = ${sn*u} cm`)}. احسب FM`,sd*u]]],
+ ["التمرين الرابع: المعالم والأشعة",4,[
+  [`في معلم متعامد ومتجانس: ${M(`A(${A}) ، B(${B}) ، C(${C}) ، D(${D})`)}. فاصلة الشعاع AB؟`,dx],
+  ["ترتيب الشعاع AB؟",dy],
+  [`احسب ${M('AC²')}`,(dx*dx+dy*dy)*(1+h*h)],
+  ["ما نوع الرباعي ABCD؟ (أدق تسمية)",sq?"مربع":"مستطيل"]]],
+ ["الوضعية الإدماجية",8,[
+  [`ورشة ABCD مستطيلة: ${M(`AB = DC = ${L} m`)} و ${M(`AD = ${W} m`)}. النقطة M من [DC] حيث ${M('DM = x')}. الإدارة هي المثلث ADM (مساحته S₁) والإنتاج هو الباقي (S₂).<br>إذا كانت ${M('S₁ = k·x')} فما قيمة k؟`,W/2],
+  [`احسب S₂ من أجل ${M('x = 10')}`,L*W-5*W],
+  [`ما أكبر قيمة لـ x حتى لا تتجاوز S₁ نسبة ${pc}% من S₂؟`,pc==20?L/3:2*L/5],
+  [`يعمل بالورشة ${(mn+md)*w} عاملًا، وعدد الرجال يساوي ${M(`${mn}/${md}`)} من عدد النساء. عدد الرجال؟`,mn*w],
+  ["عدد النساء؟",md*w]]]];
+}
+function el(tag,html){const e=document.createElement(tag);e.innerHTML=html;app.append(e);return e}
+function home(){
+ clearInterval(timer);app.innerHTML='<p>اختر نموذجًا. المدة ساعتان.</p>';
+ for(let n=1;n<=20;n++)el('button','📝 النموذج '+n).onclick=()=>start(n);
+ el('button','⬅ رجوع إلى المواد').onclick=back;
+}
+function start(n){
+ app.innerHTML='';const time=el('div','');time.id='time';
+ const list=paper(n).map(([title,pts,qs])=>{el('h3',`${title} (${pts} نقاط)`);return{title,pts,qs:qs.map(([q,r])=>{el('p',q);const i=el('input','');i.dir='auto';return{q,r:String(r),i}})}});
+ let left=7200;
+ const submit=()=>{
+  clearInterval(timer);app.innerHTML='';let total=0;
+  list.forEach(ex=>{el('h3',ex.title);ex.qs.forEach(o=>{
+   const v=o.i.value.trim().replace('−','-').replace(/^ال/,''),ok=v!==''&&(v==o.r||'ال'+v==o.r||Number(v)==Number(o.r));
+   if(ok)total+=ex.pts/ex.qs.length;
+   el('p',`${o.q}<br>${ok?'✅':'❌'} الجواب: <bdi>${o.r}</bdi>`).className=ok?'ok':'no';
+  })});
+  done['الرياضيات']=Math.round(total*4)/4;
+  el('h2',`العلامة: ${Math.round(total*4)/4} / 20`);el('button','نماذج أخرى').onclick=home;scrollTo(0,0);
+ };
+ el('button','📤 تسليم الورقة').onclick=submit;
+ const show=()=>time.textContent=`⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ show();timer=setInterval(()=>{left--;show();if(left<=0)submit()},1000);scrollTo(0,0);
+}
+return home;
+})(home);
+// العربية على بنية موضوع 2026: فهم (4) + لغة (8) + وضعية إدماجية (8)
+const TEXT="العلمُ نورٌ (يضيءُ دروبَ الأمم)، به ترتقي الشعوبُ وتبني مجدَها. وقد كاد الإنسانُ يبلغُ بفضله ما كان يحسبُه خيالًا؛ فطوى المسافاتِ، وأنار الليلَ بمصابيحَ، وداوى أمراضًا كثيرةً. ومن يجتهدْ في طلبِه ينلْ خيرَه.<br><br>غير أنّ العلمَ سلاحٌ ذو حدّين: يُستعملُ في البناء كما يُستعملُ في الهدم، فإذا اقترن بالأخلاق صار رحمةً، وإذا تجرّد منها صار نقمةً. قال المعلمُ لتلاميذه: (العلمُ أمانةٌ في أعناقكم)، فكونوا كالنحلِ لا ينتجُ إلا نافعًا.";
+// [السؤال، الجواب، النقاط، تصحيح آلي؟]
+const AR=[
+["الوضعية الأولى: ما فضل العلم على الأمم حسب السند؟","به ترتقي الشعوب وتبني مجدها.",1],
+["متى يصير العلم نقمة؟","إذا تجرّد من الأخلاق.",1],
+["اشرح بالمرادف «ترتقي»، وبالضد «نقمة» (اكتب: كلمة - كلمة)","تتقدم - نعمة (أو رحمة)",1],
+["صغ فكرة عامة للسند","أهمية العلم في رقي الأمم وضرورة اقترانه بالأخلاق.",1],
+["الوضعية الثانية: أعرب «خيالًا»","مفعول به ثانٍ منصوب وعلامة نصبه الفتحة.",.5],
+["أعرب «رحمةً»","خبر صار منصوب وعلامة نصبه الفتحة.",.5],
+["محل جملة (يضيءُ دروبَ الأمم)","جملة فعلية في محل رفع نعت.",1],
+["محل جملة (العلمُ أمانةٌ في أعناقكم)","جملة مقول القول في محل نصب مفعول به.",1],
+["استخرج فعل مقاربة","كاد",.25,1],["استخرج فعل الشرط","يجتهد",.25,1],["استخرج اسمًا ممنوعًا من الصرف","مصابيح",.25,1],["استخرج فعلًا مبنيًا للمجهول","يستعمل",.25,1],
+["سمّ الصورة البيانية في «كونوا كالنحل» ووضح أثرها","تشبيه، يقرّب المعنى ويحث على النفع.",1],
+["استخرج طباقًا وبيّن أثره","البناء ≠ الهدم (أو رحمة ≠ نقمة)، يوضح المعنى بالتضاد.",1],
+["ما نوع الأسلوب في «كونوا كالنحل»؟","أسلوب إنشائي طلبي (أمر).",1],
+["قدّر قيمة للسند","قيمة علمية أخلاقية: طلب العلم وتسخيره للخير.",1],
+["الوضعية الإدماجية: اكتب نصًا من 16 سطرًا على الأقل تنصح فيه زملاءك بطلب العلم واستعمال التكنولوجيا في الخير، موظفًا أسلوب شرط وتشبيهًا.","المعايير: الالتزام بالموضوع والحجم (2)، الانسجام والحجج (2)، سلامة اللغة والإملاء (2)، توظيف المطلوب (1)، حسن العرض (1).",8]
+];
+// الفيزياء (على نمط موضوع 2026 مع تعديل) وعلوم الطبيعة
+const PAPERS={
+"الفيزياء":[5400,"<b>التمرين 1:</b> نجري تحليلًا كهربائيًا بسيطًا لمحلول كلور النحاس الثنائي بمسريين من الفحم.<br><b>التمرين 2:</b> ترفع رافعة خزان ماء كتلته 300 kg بحبل، وهو متوازن. (g = 10 N/kg)<br><b>الوضعية الإدماجية:</b> في محل تجاري: قاطعة المصباح ومنصهرته مركبتان على السلك الحيادي، وللثلاجة هيكل معدني غير موصول بالمأخذ الأرضي. تواتر الشبكة 50 Hz.",[
+["ت1: ما الشاردتان الموجودتان في المحلول؟","Cu²⁺ و Cl⁻",1],
+["ت1: كيف تكشف عن كل منهما؟","هيدروكسيد الصوديوم مع Cu²⁺: راسب أزرق. نترات الفضة مع Cl⁻: راسب أبيض يسود في الضوء.",1.5],
+["ت1: ماذا يحدث عند المهبط والمصعد؟","المهبط: ترسب النحاس. المصعد: انطلاق غاز ثنائي الكلور.",1],
+["ت1: اكتب المعادلتين النصفيتين والمعادلة الإجمالية","Cu²⁺ + 2e⁻ → Cu ؛ 2Cl⁻ → Cl₂ + 2e⁻ ؛ (Cu²⁺ + 2Cl⁻) → Cu + Cl₂",2.5],
+["ت2: ما القوتان المؤثرتان على الخزان؟","الثقل P وتوتر الحبل T.",1.5],
+["ت2: احسب ثقل الخزان","P = m × g = 300 × 10 = 3000 N",1.5],
+["ت2: استنتج خصائص توتر الحبل ومثّل القوتين (1cm لكل 1000N)","شاقولي نحو الأعلى، شدته 3000 N، وكل شعاع طوله 3 cm في اتجاهين متعاكسين على نفس الحامل.",1.5],
+["ت2: ما الفرق بين الكتلة والثقل؟","الكتلة ثابتة ووحدتها kg وتقاس بالميزان، والثقل قوة وحدتها N تقاس بالربيعة ويتغير بتغير المكان.",1.5],
+["الإدماجية: حدد الأخطار وسببها","القاطعة على الحيادي: يبقى المصباح موصولًا بالطور. المنصهرة على الحيادي: لا تحمي. غياب المأخذ الأرضي: خطر صعق عند لمس الهيكل.",2],
+["الإدماجية: اقترح الحلول","تركيب القاطعة والمنصهرة على سلك الطور، وربط هيكل الثلاجة بالمأخذ الأرضي مع قاطع تفاضلي.",2],
+["الإدماجية: صف المخطط المصحح","مأخذ الشبكة، قاطع تفاضلي، فرعان على التفرع: منصهرة ثم قاطعة على الطور للمصباح، ومنصهرة على الطور مع أرضي للثلاجة.",2],
+["الإدماجية: احسب الدور","T = 1 / f = 1 / 50 = 0.02 s",2]]],
+"علوم الطبيعة والحياة":[5400,"<b>التمرين 1:</b> تناول تلميذ خبزًا (نشاء) ولحمًا (بروتين).<br><b>التمرين 2:</b> لمس طفل إناءً ساخنًا فسحب يده بسرعة قبل أن يشعر بالألم.<br><b>الوضعية الإدماجية:</b> جُرح شخص بمسمار صدئ ولا يعرف هل هو ملقح ضد الكزاز، فقدم له الطبيب مصلًا ثم لقاحًا.",[
+["ت1: ما ناتج الهضم النهائي للنشاء والبروتين؟","النشاء: غلوكوز. البروتين: أحماض أمينية.",2],
+["ت1: أين يتم الامتصاص؟ وما الذي يساعد عليه؟","في المعي الدقيق، بفضل الزغابات: مساحة كبيرة وجدار رقيق وتروية دموية غزيرة.",2],
+["ت1: ما طريقا نقل المغذيات؟","الطريق الدموي والطريق اللمفاوي (البلغمي).",2],
+["ت2: ما نوع هذه الحركة؟","حركة لا إرادية (منعكس).",1],
+["ت2: رتب مسار السيالة العصبية","الجلد (مستقبل) ← عصب حسي ← النخاع الشوكي ← عصب حركي ← العضلة (منفذ).",3],
+["ت2: لماذا شعر بالألم بعد سحب يده؟","لأن السيالة تصل إلى الدماغ (مركز الإحساس) بعد تنفيذ المنعكس من النخاع.",2],
+["الإدماجية: لماذا أعطاه الطبيب المصل أولًا؟","لأن المصل يحوي أجسامًا مضادة جاهزة تعطي حماية فورية ومؤقتة ضد السم.",3],
+["الإدماجية: ما دور اللقاح؟","يحرض الجسم على إنتاج أجسام مضادة وخلايا ذاكرة: مناعة بطيئة طويلة المدى.",3],
+["الإدماجية: قدم نصيحتين","احترام جدول التلقيح، وتطهير الجروح ومراجعة الطبيب.",2]]],
+"التاريخ والجغرافيا":[5400,"<b>التاريخ:</b> عرفت الثورة التحريرية منعرجًا حاسمًا بين 1955 و1962.<br><b>الجغرافيا:</b> تتميز الجزائر بمساحة شاسعة وتنوع أقاليمها.",[
+["عرّف: مؤتمر الصومام","مؤتمر عقده قادة الثورة في 20 أوت 1956 لتنظيمها سياسيًا وعسكريًا.",2],
+["أرّخ: هجومات الشمال القسنطيني، تأسيس الحكومة المؤقتة، وقف إطلاق النار","20 أوت 1955، 19 سبتمبر 1958، 19 مارس 1962.",3],
+["عرّف بشخصية: فرحات عباس","سياسي جزائري، أول رئيس للحكومة المؤقتة للجمهورية الجزائرية سنة 1958.",1],
+["اذكر الأقاليم المناخية الكبرى في الجزائر","المتوسطي في الشمال، شبه الجاف في الهضاب العليا، الصحراوي في الجنوب.",3],
+["ما أهم الموارد الطاقوية وأين تتركز؟","البترول والغاز الطبيعي، في الصحراء (حاسي مسعود، حاسي الرمل).",3],
+["الوضعية الإدماجية: اكتب فقرة حول دور الشعب في انتصار الثورة وواجب الأجيال نحوها.","المعايير: مقدمة وعرض وخاتمة (2)، الدعم المادي والمعنوي والمظاهرات (ديسمبر 1960) (3)، واجبنا: حفظ الذاكرة والعلم والبناء (2)، سلامة اللغة (1).",8]]],
+"التربية الإسلامية":[3600,"<b>السند:</b> الأمانة والتكافل من أخلاق المسلم التي يقوى بها المجتمع.",[
+["عرّف الأمانة واذكر صورتين لها","حفظ الحقوق وأداؤها لأصحابها، مثل رد الودائع وإتقان العمل.",3],
+["عرّف الزكاة واذكر حكمها","قدر معلوم من المال يعطى لمستحقيه، وهي فرض وركن من أركان الإسلام.",3],
+["اذكر أربعة من مصارف الزكاة","الفقراء، المساكين، الغارمون، ابن السبيل (ومنها العاملون عليها والمؤلفة قلوبهم وفي الرقاب وفي سبيل الله).",2],
+["ما الهجرة النبوية؟ اذكر درسًا منها","انتقال النبي ﷺ من مكة إلى المدينة سنة 622م. الدرس: الأخذ بالأسباب مع التوكل على الله.",4],
+["الوضعية الإدماجية: وجد زميلك محفظة فيها مال وأراد الاحتفاظ بها. انصحه.","المعايير: بيان أن ذلك خيانة للأمانة (2)، طريقة ردها أو تسليمها للإدارة (2)، أثر الأمانة (2)، الاستدلال المناسب (1)، سلامة اللغة (1).",8]]],
+"التربية المدنية":[3600,"<b>السند:</b> تقوم الدولة الديمقراطية على الفصل بين السلطات واحترام حقوق المواطن.",[
+["اذكر السلطات الثلاث ووظيفة كل منها","التشريعية: سن القوانين. التنفيذية: تنفيذها. القضائية: الفصل في النزاعات.",4],
+["مم يتكون البرلمان الجزائري؟","من المجلس الشعبي الوطني ومجلس الأمة.",2],
+["عرّف المواطنة","انتماء الفرد إلى وطنه وتمتعه بالحقوق والتزامه بالواجبات.",3],
+["ما دور وسائل الإعلام؟ وما شرط حريتها؟","الإخبار والتوعية، وحريتها مقيدة بالقانون وأخلاقيات المهنة واحترام الآخرين.",3],
+["الوضعية الإدماجية: بعض جيرانك يرفضون التصويت. أقنعهم بأهمية الانتخاب.","المعايير: الانتخاب حق وواجب (2)، اختيار الممثلين (2)، المشاركة في القرار والتنمية (2)، حجج منظمة ولغة سليمة (2).",8]]],
+"Français":[7200,"<bdi>Chaque année, des tonnes de plastique finissent dans la mer. Ces déchets menacent les poissons et les oiseaux. Pourtant, des gestes simples peuvent aider : trier les ordures, refuser les sacs inutiles et participer au nettoyage des plages. La nature a besoin de chacun de nous.</bdi>",[
+["<bdi>De quel problème parle le texte ?</bdi>","La pollution de la mer par le plastique.",2],
+["<bdi>Relevez deux gestes pour protéger la nature.</bdi>","Trier les ordures, refuser les sacs inutiles (ou nettoyer les plages).",2],
+["<bdi>Trouvez un synonyme de « déchets ».</bdi>","Les ordures.",2],
+["<bdi>Mettez à la voix passive : « Les déchets menacent les poissons. »</bdi>","Les poissons sont menacés par les déchets.",3],
+["<bdi>Mettez au futur : « Nous trions les ordures. »</bdi>","Nous trierons les ordures.",3],
+["<bdi>Production écrite (8 à 10 lignes) : convainquez vos camarades de protéger l’environnement.</bdi>","Critères : respect du sujet (2), arguments (3), langue correcte (2), présentation (1).",8]]],
+"English":[5400,"<bdi>Yacine is fifteen. Last summer, he visited Timgad with his family. They saw old Roman streets and a large theatre. Yacine took many photos. He thinks we should protect our heritage because it tells our history.</bdi>",[
+["<bdi>Where did Yacine go last summer?</bdi>","He went to Timgad.",2],
+["<bdi>Why should we protect our heritage?</bdi>","Because it tells our history.",2],
+["<bdi>Find the opposite of “small” in the text.</bdi>","large",1],
+["<bdi>Put in the past: “They see old streets.”</bdi>","They saw old streets.",2],
+["<bdi>Ask a question: “Yacine is <u>fifteen</u>.”</bdi>","How old is Yacine?",3],
+["<bdi>Join with “because”: “I like Timgad. It is beautiful.”</bdi>","I like Timgad because it is beautiful.",2],
+["<bdi>Written expression (8–10 lines): describe a historical place you know.</bdi>","Criteria: relevant ideas (3), grammar and tenses (2), vocabulary (2), punctuation (1).",8]]]
+};
+function arabic(name='اللغة العربية'){
+ const [dur,text,items]=name=='اللغة العربية'?[7200,TEXT,AR]:PAPERS[name];
+ clearInterval(timer);app.innerHTML='';const time=el('div','');time.id='time';
+ el('h3',name);el('p',text);
+ const ins=items.map(([q,,p],n)=>{el('p',`<b>${q}</b> (${p} ن)`);const t=el('textarea','');t.rows=p==8?18:3;return t});
+ let left=dur;
+ const submit=()=>{
+  clearInterval(timer);app.innerHTML='<h3>التصحيح</h3><p>ما لا يصحح آليًا قيّمه بصدق أو اعرضه على الأستاذ.</p>';
+  const marks=items.map(()=>0);let total;
+  const update=()=>{const g=Math.round(marks.reduce((a,b)=>a+b)*4)/4;done[name]=g;total.innerHTML=`<b>العلامة: ${g} / 20 — ${g>=16?'🌟 ممتاز':g>=14?'جيد جدًا':g>=12?'جيد':g>=10?'متوسط':'تحتاج إلى مراجعة'}</b>`};
+  items.forEach(([q,r,p,auto],n)=>{
+   const mine=ins[n].value.trim();
+   const box=el('p',`<b>${q}</b><br>جوابك: <bdi></bdi><br>النموذجي: ${r}`);box.querySelector('bdi').textContent=mine||'—';
+   if(auto){const ok=norm(mine).replace(/^ال/,'')==norm(r);marks[n]=ok?p:0;box.className=ok?'ok':'no'}
+   else if(mine)(p==8?[0,2,4,6,7,8]:[0,p/2,p]).forEach(v=>{const b=el('button',v+' ن');b.style.cssText='width:auto;margin-inline-end:6px';b.onclick=()=>{marks[n]=v;box.className='ok';update()}});
+  });
+  total=el('h2','');update();el('button','رجوع إلى المواد').onclick=home;
+ };
+ el('button','📤 تسليم الورقة').onclick=submit;
+ const show=()=>time.textContent=`⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ show();timer=setInterval(()=>{left--;show();if(left<=0)submit()},1000);scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
