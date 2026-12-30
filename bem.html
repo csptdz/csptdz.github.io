@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان تجريبي - شهادة التعليم المتوسط</title>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:10px;background:#e2e8f0;color:#1e293b;font:16px/32px "Playpen Sans Arabic",Tahoma,cursive}
+main{max-width:680px;margin:auto;padding:14px 40px 30px 14px;border-radius:8px;box-shadow:0 10px 24px #0003;
+background:linear-gradient(to left,#0000 30px,#e11d4899 30px 32px,#0000 32px),repeating-linear-gradient(#0000 0 31px,#3b82f640 31px 32px),#fffefa}
+h1{font-size:1.2rem;text-align:center}
+input,textarea,button{font:inherit;box-sizing:border-box;width:100%;border:2px solid #94a3b8;border-radius:8px;padding:4px 8px;background:#fff;color:inherit}
+button{margin-top:10px;cursor:pointer}
+#time{position:sticky;top:0;background:#1e293b;color:#fff;text-align:center;border-radius:8px}
+.ok{background:#dcfce7}.no{background:#fee2e2}
+</style>
+</head>
+<body>
+<main><h1>🎓 امتحان تجريبي لشهادة التعليم المتوسط</h1><div id="app"></div><p style="text-align:center"><a href="./">العودة إلى المتجر</a></p></main>
+<script>
+// q: سؤال=جواب (البدائل بـ /) ، fix: الخطأ مكتوب {خطأ>صواب} ، mem: عناصر الذاكرة ، open: [سؤال الفهم، جواب نموذجي]
+const E={
+"اللغة العربية":{q:["ما إعراب «العلمَ» في: طلب التلميذُ العلمَ؟=مفعول به","ما نوع الأسلوب في: ما أجمل الربيع!=تعجب/أسلوب تعجب","اذكر الأداة التي تنصب المبتدأ وترفع الخبر وتفيد التوكيد=إن/أن","ما نوع الصورة البيانية في: الجندي أسدٌ؟=تشبيه بليغ","استخرج اسم الفاعل من الفعل «كتب»=كاتب","ما اسم المفعول من «فهم»؟=مفهوم"],
+fix:"{ان>إن} العلمَ نورٌ، وقد حثَّنا ديننا {علي>على} طلبِه، فالمتعلمونَ {يبنونا>يبنون} أوطانَهم.",mem:"الإخلاص الأمانة التضامن المسؤولية التسامح الإتقان",open:["لماذا يعد التضامن ضروريًا في المجتمع؟ علّل بمثال.","يقوي الروابط، ويساعد المحتاج وقت الأزمات، مثل إغاثة المتضررين من الزلزال."]},
+"الرياضيات":{q:["حل المعادلة: 3x − 5 = 16 ، x=؟=7","احسب: √144 + √25=17","القاسم المشترك الأكبر للعددين 84 و36=12","وتر مثلث قائم ضلعاه القائمان 6 و8=10","f(x) = 2x − 3 ، احسب f(5)=7","في نشر (x+3)² ما معامل x؟=6"],
+fix:"مجموع زوايا المثلث {360>180} درجة، وحل المعادلة 4x = 20 هو x = {6>5} ، و 3² + 4² = {49>25}",mem:"47 12 89 35 60 24",open:["اشرح كيف تتحقق أن مثلثًا أطوال أضلاعه 5 و12 و13 قائم.","13² = 169 و 5² + 12² = 169، فحسب النظرية العكسية لفيثاغورس المثلث قائم."]},
+"الفيزياء":{q:["ما وحدة القوة؟=نيوتن/النيوتن","مقاومة 20 أوم يمر بها 0.5 أمبير، ما التوتر بالفولط؟=10","ثقل جسم كتلته 5 kg (g=10) بالنيوتن=50","ما رمز عنصر الصوديوم؟=Na","ما إشارة شحنة الإلكترون؟=سالبة/سالب","ما تواتر تيار القطاع في الجزائر بالهرتز؟=50"],
+fix:"يُقاس التوتر الكهربائي بجهاز {الأمبيرمتر>الفولطمتر} الذي يربط على {التسلسل>التفرع} ووحدته {الأوم>الفولط}",mem:"ذرة شاردة محلول ناقل مولد قاطعة",open:["ما دور القاطع التفاضلي والمأخذ الأرضي في المنزل؟","يحميان الأشخاص: يتسرب التيار إلى الأرض فيقطع القاطع التفاضلي الدارة."]},
+"علوم الطبيعة والحياة":{q:["ما اسم الخلية العصبية؟=العصبون/عصبون","ما الكريات التي تدافع عن الجسم؟=البيضاء/الكريات البيضاء/الكريات الدموية البيضاء","ما أنزيم اللعاب الذي يهضم النشاء؟=الأميلاز/أميلاز","ما رمز الجزيء الحامل للمعلومة الوراثية؟=ADN","كم عدد صبغيات الخلية الجسمية عند الإنسان؟=46","ما الحقن الوقائي الذي يكسب مناعة طويلة؟=اللقاح/التلقيح"],
+fix:"يُمتص الغلوكوز في {المعدة>المعي} الدقيق، وتنقل الكريات {البيضاء>الحمراء} الأكسجين، وتصفي {الرئة>الكلية} الدم.",mem:"مستقبل حسي مركز عضلة ناقل دماغ",open:["ما الفرق بين اللقاح والمصل؟","اللقاح وقائي يعطي مناعة بطيئة دائمة، والمصل علاجي سريع ومؤقت."]},
+"التاريخ والجغرافيا":{q:["سنة اندلاع الثورة التحريرية=1954","سنة انعقاد مؤتمر الصومام=1956","سنة تأسيس الحكومة المؤقتة=1958","من أول رئيس للحكومة المؤقتة؟=فرحات عباس","ما المدينة التي وقعت بها اتفاقيات وقف القتال سنة 1962؟=إيفيان/ايفيان","ما الإقليم الذي يغطي معظم مساحة الجزائر؟=الصحراء/الصحراوي"],
+fix:"وقعت مجازر 8 ماي {1954>1945} ، واسترجعت الجزائر استقلالها في 5 {جوان>جويلية} {1961>1962}",mem:"سطيف قالمة خراطة الأوراس الصومام إيفيان",open:["ما أهمية مؤتمر الصومام بالنسبة للثورة؟","نظّم الثورة سياسيًا وعسكريًا، وأنشأ مؤسسات قيادية ووحّد العمل."]},
+"التربية الإسلامية":{q:["كم عدد أركان الإيمان؟=6/ستة","ما أول سورة نزلت منها آيات؟=العلق/سورة العلق","في أي سنة هجرية وقعت غزوة بدر؟=2","في أي غار نزل الوحي؟=حراء/غار حراء","ما الركن الذي يُدفع فيه جزء من المال للفقراء؟=الزكاة","في أي شهر فرض الصيام؟=رمضان"],
+fix:"الصلوات المفروضة {أربع>خمس} ، ويتوجه المسلم فيها نحو {المدينة>الكعبة} ، ويؤدى الحج في شهر {شوال>ذي} الحجة.",mem:"الصدق الأمانة الصبر الشكر العفو الإحسان",open:["ما أثر الأمانة على الفرد والمجتمع؟","تكسب الفرد رضا الله وثقة الناس، وتنشر الأمن وتحفظ الحقوق."]},
+"التربية المدنية":{q:["ما القانون الأسمى في الدولة؟=الدستور","كم غرفة في البرلمان الجزائري؟=2/غرفتان","كم عدد السلطات الأساسية في الدولة؟=3/ثلاث","من ينتخبه الشعب لرئاسة الدولة؟=رئيس الجمهورية","ما الغرفة الثانية إلى جانب المجلس الشعبي الوطني؟=مجلس الأمة","ما المجلس المنتخب على مستوى الولاية؟=المجلس الشعبي الولائي"],
+fix:"تصدر السلطة {التنفيذية>التشريعية} القوانين بالتصويت، وتفصل السلطة {التشريعية>القضائية} في النزاعات.",mem:"حرية عدالة مساواة مواطنة واجب حق",open:["لماذا يعد الانتخاب حقًا وواجبًا؟","حق لأنه يتيح اختيار الممثلين، وواجب لأنه مشاركة في تسيير شؤون الوطن."]},
+"Français":{q:["Participe passé de « prendre »=pris","Le contraire de « augmenter »=diminuer","Futur : Nous (aller)=irons/nous irons","Conditionnel présent : Je (vouloir)=voudrais/je voudrais","Le pluriel de « journal »=journaux/des journaux","Quel auxiliaire forme la voix passive ?=être/etre"],
+fix:"Les élèves {va>vont} à l’école. Ils {a>ont} des livres {neuf>neufs}.",mem:"pollution nature protéger déchets recycler forêt",open:["Pourquoi faut-il protéger l’environnement ?","Pour préserver la santé et les ressources des générations futures."]},
+"English":{q:["Past of « teach »=taught","Comparative of « good »=better","If it rains, we ___ (stay) at home.=will stay","Opposite of « cheap »=expensive","Plural of « child »=children","Past participle of « write »=written"],
+fix:"My brother {go>goes} to school every day. Yesterday he {buyed>bought} two {book>books}.",mem:"science invention computer scientist discovery future",open:["How can the Internet help pupils?","It helps them find information, learn languages and share work."]}
+};
+const app=document.getElementById('app');
+const norm=t=>t.trim().toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/[’']/g,"'").replace(/[.،؟!]+$/,'').replace(/\s+/g,' ');
+const strict=t=>t.replace(/[\u064B-\u0652.،,]/g,'');
+let k,x,timer,done={};
+function el(tag,html,box=app){const e=document.createElement(tag);e.innerHTML=html;box.append(e);return e}
+function home(){
+ clearInterval(timer);app.innerHTML='<p>اختر المادة. لكل امتحان 30 دقيقة، ولا يظهر التصحيح إلا بعد التسليم.</p>';
+ for(const s in E)el('button',s+(s in done?` — ${done[s]}/20`:'')).onclick=()=>memory(s);
+ const v=Object.values(done);if(v.length)el('h3',`معدلك (دون معاملات): ${(v.reduce((a,b)=>a+b)/v.length).toFixed(2)}/20`);
+}
+function memory(s){
+ k=s;x=E[s];let n=20;
+ app.innerHTML=`<h3>🧠 اختبار الذاكرة: احفظ خلال <b id="n">20</b> ثانية</h3><h2 dir="auto">${x.mem}</h2>`;
+ clearInterval(timer);timer=setInterval(()=>{document.getElementById('n').textContent=--n;if(!n){clearInterval(timer);exam()}},1000);
+}
+function exam(){
+ app.innerHTML=`<div id="time"></div><h3>${k}</h3>`;
+ el('p','<b>1) أجب كتابةً</b>');
+ const ans=x.q.map(l=>{const i=l.lastIndexOf('='),q=l.slice(0,i);el('p',`<bdi>${q}</bdi>`);return{q,r:l.slice(i+1),i:el('input','')}});
+ el('p','<b>2) صحح الأخطاء في الفقرة</b> (دون إضافة أو حذف كلمات)');
+ const t=el('textarea','');t.rows=5;t.dir='auto';t.value=x.fix.replace(/\{(.*?)>.*?\}/g,'$1');
+ el('p','<b>3) اكتب ما حفظته في اختبار الذاكرة</b>');const m=el('input','');
+ el('p',`<b>4) سؤال الفهم:</b> <bdi>${x.open[0]}</bdi>`);const o=el('textarea','');o.rows=4;o.dir='auto';
+ let left=1800;
+ const submit=()=>{clearInterval(timer);correct(ans,t.value,m.value,o.value)};
+ el('button','📤 تسليم الورقة').onclick=submit;
+ const show=()=>document.getElementById('time').textContent=`⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ show();timer=setInterval(()=>{left--;show();if(left<=0)submit()},1000);
+}
+function correct(ans,text,mem,open){
+ app.innerHTML='<h3>التصحيح</h3>';let good=0;
+ ans.forEach(a=>{const ok=a.r.split('/').some(r=>norm(r)==norm(a.i.value));if(ok)good++;
+  el('p',`<bdi>${a.q}</bdi><br>${ok?'✅':'❌'} <bdi>${a.r.split('/')[0]}</bdi>`).className=ok?'ok':'no'});
+ // تقارن كل كلمة خاطئة بالكلمة التي في نفس الموضع
+ const words=strict(text.replace(/ ،/g,"")).trim().split(/\s+/);let pos=0,errs=0,fixed=0;
+ x.fix.replace(/ ،/g,"").split(/\s+/).forEach(w=>{const c=w.match(/\{.*?>(.*?)\}/);if(c){errs++;if(words[pos]==strict(c[1]))fixed++}pos++});
+ el('p',`تصحيح الفقرة: ${fixed} من ${errs}<br><bdi>${x.fix.replace(/\{.*?>(.*?)\}/g,'<b>$1</b>')}</bdi>`);
+ const items=x.mem.split(' '),said=norm(mem).split(/[\s,،]+/),rec=items.filter(w=>said.includes(norm(w))).length;
+ el('p',`الذاكرة: ${rec} من ${items.length} — <bdi>${x.mem}</bdi>`);
+ const base=good/ans.length*10+fixed/errs*4+rec/items.length*3;
+ el('p',`<b>جوابك:</b> <bdi id="mine"></bdi><br><b>الجواب النموذجي:</b> <bdi>${x.open[1]}</bdi><br>قيّم جوابك بصدق (أو اطلب من الأستاذ):`);
+ document.getElementById('mine').textContent=open||'—';
+ [["كامل",3],["ناقص",1.5],["خاطئ",0]].forEach(([n,p])=>el('button',n).onclick=()=>{
+  const g=Math.round((base+p)*4)/4;done[k]=g;home();
+  el('h3',`علامتك في ${k}: ${g}/20 ${g>=10?'✅':'💪 راجع وأعد المحاولة'}`);
+ });
+}
+home();
+</script>
+</body>
+</html>
