@@ -17,31 +17,23 @@ jobs:
       - name: Unzip audio.zip
         run: |
           if [ -f audio.zip ]; then
-            echo "📦 فك ضغط audio.zip..."
             unzip -o audio.zip
             rm audio.zip
-            echo "✅ تم فك الضغط"
-          else
-            echo "⚠️ audio.zip غير موجود"
           fi
 
-      - name: Fix nested audio folder (if any)
+      - name: Fix nested folders
         run: |
-          # إذا كان الضغط أنتج audio/audio/ نُصلحه
-          if [ -d "audio/audio" ]; then
-            mv audio/audio/* audio/ 2>/dev/null || true
-            rmdir audio/audio 2>/dev/null || true
-          fi
+          for d in letters words numbers harakat harakat_letters; do
+            if [ -d "audio/audio/$d" ]; then
+              mv audio/audio/$d audio/$d 2>/dev/null || true
+            fi
+          done
+          rmdir audio/audio 2>/dev/null || true
 
-      - name: Commit extracted files
+      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then
-            echo "لا تغييرات"
-          else
-            git commit -m "🎧 فك ضغط ملفات الصوت تلقائيًا"
-            git push
-            echo "✅ تم الرفع"
-          fi
+          git diff --cached --quiet || git commit -m "🎧 إضافة 112 ملف حروف بالحركات"
+          git push
