@@ -46,7 +46,7 @@ a{color:#2563eb}
 /* ============================================================
    البيانات: الحرف|اسمه|المثال|صورته|ملف_الحرف|ملف_الكلمة
    ============================================================ */
-const L=`أ|أَلِف|إِبْرِيق|🫖|a|ibriq;ب|بَاء|بَاب|🚪|b|bab;ت|تَاء|تَاج|👑|t|taj;ث|ثَاء|ثَلْج|❄️|th|thalj;ج|جِيم|جَرَس|🔔|j|jaras;ح|حَاء|حَقِيبَة|🎒|h|haqiba;خ|خَاء|خَيْمَة|⛺|kh|khayma;د|دَال|دَرَّاجَة|🚲|d|darraja;ذ|ذَال|ذَهَب|🟨|dh|dhahab;ر|رَاء|رَادْيُو|📻|r|radyo;ز|زَاي|زِرّ|🔘|z|zirr;س|سِين|سَيَّارَة|🚗|s|sayyara;ش|شِين|شَمْعَة|🕯️|sh|shamca;ص|صَاد|صَارُوخ|🚀|sad|sarukh;ض|ضَاد|ضَوْء|💡|dad|daw;ط|طَاء|طَائِرَة|✈️|ta|taira;ظ|ظَاء|ظَرْف|✉️|dha|dharf;ع|عَيْن|عَلَم|🇩🇿|ayn|alam;غ|غَيْن|غَيْمَة|☁️|ghayn|ghayma;ف|فَاء|فُسْتَان|👗|f|fustan;ق|قَاف|قَلَم|✏️|q|qalam;ك|كَاف|كُرَة|⚽|k|kura;ل|لَام|لَوْحَة|🖼️|l|lawha;م|مِيم|مِفْتَاح|🔑|m|miftah;ن|نُون|نَظَّارَة|👓|n|naddara;ه|هَاء|هَاتِف|📱|ha|hatif;و|وَاو|وَرَقَة|📄|w|waraqa;ي|يَاء|يَخْت|🛥️|y|yakht`.split(';').map(x=>x.split('|'));
+const L=`أ|أَلِف|إِبْرِيق|🫖|a|a;ب|بَاء|بَاب|🚪|b|b;ت|تَاء|تَاج|👑|t|t;ث|ثَاء|ثَلْج|❄️|th|th;ج|جِيم|جَرَس|🔔|j|j;ح|حَاء|حَقِيبَة|🎒|h|h;خ|خَاء|خَيْمَة|⛺|kh|kh;د|دَال|دَرَّاجَة|🚲|d|d;ذ|ذَال|ذَهَب|🟨|dh|dh;ر|رَاء|رَادْيُو|📻|r|r;ز|زَاي|زِرّ|🔘|z|z;س|سِين|سَيَّارَة|🚗|s|s;ش|شِين|شَمْعَة|🕯️|sh|sh;ص|صَاد|صَارُوخ|🚀|sad|sad;ض|ضَاد|ضَوْء|💡|dad|dad;ط|طَاء|طَائِرَة|✈️|ta|ta;ظ|ظَاء|ظَرْف|✉️|dha|dha;ع|عَيْن|عَلَم|🇩🇿|ayn|ayn;غ|غَيْن|غَيْمَة|☁️|ghayn|ghayn;ف|فَاء|فُسْتَان|👗|f|f;ق|قَاف|قَلَم|✏️|q|q;ك|كَاف|كُرَة|⚽|k|k;ل|لَام|لَوْحَة|🖼️|l|l;م|مِيم|مِفْتَاح|🔑|m|m;ن|نُون|نَظَّارَة|👓|n|n;ه|هَاء|هَاتِف|📱|ha|ha;و|وَاو|وَرَقَة|📄|w|w;ي|يَاء|يَخْت|🛥️|y|y`.split(';').map(x=>x.split('|'));
 
 const N='صِفْر وَاحِد اِثْنَان ثَلَاثَة أَرْبَعَة خَمْسَة سِتَّة سَبْعَة ثَمَانِيَة تِسْعَة عَشَرَة'.split(' ');
 const C=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7','#ec4899','#92400e'];
@@ -83,7 +83,6 @@ if('speechSynthesis' in window){
   speechSynthesis.onvoiceschanged = loadVoices;
 }
 
-/* --- الطبقة 1: MP3 من السيرفر --- */
 function playMp3(url, onEnd){
   return new Promise((resolve, reject)=>{
     if(failedUrls.has(url)) return reject();
@@ -104,7 +103,6 @@ function playMp3(url, onEnd){
   });
 }
 
-/* --- الطبقة 2: Google TTS (بدون مفتاح) --- */
 function playGoogleTTS(text, onEnd){
   return new Promise((resolve, reject)=>{
     const url = 'https://translate.google.com/translate_tts'
@@ -125,7 +123,6 @@ function playGoogleTTS(text, onEnd){
   });
 }
 
-/* --- الطبقة 3: speechSynthesis المحلي --- */
 function speakLocal(text, onEnd){
   if(!('speechSynthesis' in window)){ onEnd && onEnd(); return; }
   if(!arVoice) loadVoices();
@@ -138,7 +135,6 @@ function speakLocal(text, onEnd){
   setTimeout(()=>speechSynthesis.speak(u), 60);
 }
 
-/* --- الدالة الرئيسية: تجرّب الثلاثة بالترتيب --- */
 function say(mp3RelPath, fallbackText, onEnd){
   const finish = ()=>{ onEnd && onEnd(); };
   const tryLocal = ()=>speakLocal(fallbackText, finish);
@@ -154,9 +150,6 @@ function say(mp3RelPath, fallbackText, onEnd){
   }
 }
 
-/* ============================================================
-   تحميل مسبق ذكي (لا يثقل الهاتف)
-   ============================================================ */
 function preloadLetter(i){
   const [,name,word,,lf,wf] = L[i];
   [`letters/${lf}.mp3`,`words/${wf}.mp3`].forEach(f=>{
@@ -173,9 +166,6 @@ function preloadNumber(i){
   }
 }
 
-/* ============================================================
-   أدوات واجهة
-   ============================================================ */
 function btn(html,fn,box,cls=''){const b=document.createElement('button');b.innerHTML=html;b.className=cls;b.onclick=fn;box.append(b);return b}
 function div(cls){const d=document.createElement('div');d.className=cls;app.append(d);return d}
 const soft=i=>C[i%C.length]+'44';
@@ -187,9 +177,6 @@ const forms=h=>[
   [h+'\u0652', 'أَ'+h+'\u0652']
 ];
 
-/* ============================================================
-   الصفحات
-   ============================================================ */
 function home(){
   app.innerHTML='';
   const r1=div('row');
@@ -242,9 +229,6 @@ function nav(i,len,go){
   if(i<len-1)btn('التالي ⬅️',()=>go(i+1),r);
 }
 
-/* ============================================================
-   لوحة الرسم
-   ============================================================ */
 let color=C[0];
 function paint(sign){
   div('').textContent='🎨 لَوِّنْ بإصبعك';
@@ -263,9 +247,6 @@ function paint(sign){
   low.onpointerup=low.onpointercancel=()=>on=false;
 }
 
-/* ============================================================
-   التشغيل التلقائي + قفل الأطفال
-   ============================================================ */
 let run=0;
 const letterSteps=()=>L.flatMap(([h,name,word,pic,lf,wf])=>[
   {big:h, sub:name, mp3:`letters/${lf}.mp3`, say:name},
@@ -315,9 +296,6 @@ function auto(steps){
   next();
 }
 
-/* ============================================================
-   🚀 شاشة البدء (حل مشكلة autoplay على الهواتف)
-   ============================================================ */
 const startScreen = document.createElement('div');
 startScreen.id = 'startScreen';
 startScreen.innerHTML = `
@@ -329,7 +307,6 @@ startScreen.innerHTML = `
 document.body.append(startScreen);
 
 document.getElementById('startBtn').onclick = async () => {
-  // 1) فتح قفل Web Audio API
   try{
     const Ctx = window.AudioContext || window.webkitAudioContext;
     const ctx = new Ctx();
@@ -339,7 +316,6 @@ document.getElementById('startBtn').onclick = async () => {
     src.buffer = buf; src.connect(ctx.destination); src.start(0);
   }catch(e){}
 
-  // 2) فتح قفل speechSynthesis
   if('speechSynthesis' in window){
     try{
       const u = new SpeechSynthesisUtterance(' ');
@@ -348,7 +324,6 @@ document.getElementById('startBtn').onclick = async () => {
     }catch(e){}
   }
 
-  // 3) إخفاء الشاشة وبدء التطبيق
   startScreen.remove();
   home();
 };
