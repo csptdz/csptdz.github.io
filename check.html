@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فحص ملفات الصوت</title>
+<style>
+body{font-family:Tahoma;padding:15px;background:#f1f5f9;max-width:900px;margin:auto}
+h1{color:#2563eb;font-size:1.3rem}
+#summary{padding:12px;margin:10px 0;border-radius:10px;font-weight:bold;font-size:1.1rem;text-align:center}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.85rem}
+td{padding:6px;border-bottom:1px solid #e2e8f0}
+td.path{font-family:monospace;color:#334155;font-size:.75rem}
+td.st{text-align:center;width:50px;font-size:1.2rem}
+audio{height:28px;width:100%}
+section{margin:15px 0;background:#fff;border-radius:10px;padding:10px}
+h2{font-size:1rem;color:#db2777;margin:5px 0 10px}
+</style>
+</head>
+<body>
+<h1>🔍 فحص ملفات MP3</h1>
+<div id="summary">⏳ جاري الفحص...</div>
+<div id="list"></div>
+
+<script>
+const L = 'a,b,t,th,j,h,kh,d,dh,r,z,s,sh,sad,dad,ta,dha,ayn,ghayn,f,q,k,l,m,n,ha,w,y'.split(',');
+const N = ['0','1','2','3','4','5','6','7','8','9','10'];
+const H = ['fatha','damma','kasra','sukun'];
+
+const groups = [
+  { title: '🔤 الحروف', files: L.map(x=>`audio/letters/${x}.mp3`) },
+  { title: '📝 الكلمات', files: L.map(x=>`audio/words/${x}.mp3`) },
+  { title: '🔢 الأرقام', files: N.map(x=>`audio/numbers/${x}.mp3`) },
+  { title: '🎵 الحركات', files: H.map(x=>`audio/harakat/${x}.mp3`) },
+];
+
+let ok = 0, fail = 0, total = 0;
+groups.forEach(g=>total += g.files.length);
+
+const list = document.getElementById('list');
+groups.forEach(g=>{
+  const sec = document.createElement('section');
+  sec.innerHTML = `<h2>${g.title}</h2>`;
+  g.files.forEach(path=>{
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #f1f5f9';
+    row.innerHTML = `
+      <span class="path" style="flex:0 0 180px;font-family:monospace;font-size:.75rem">${path}</span>
+      <span class="st" style="width:24px">⏳</span>
+      <audio controls preload="metadata" style="flex:1;height:28px"></audio>
+    `;
+    sec.appendChild(row);
+    const audio = row.querySelector('audio');
+    const st = row.querySelector('.st');
+    audio.src = path;
+    audio.onloadedmetadata = ()=>{ st.textContent='✅'; ok++; update(); };
+    audio.onerror = ()=>{ st.textContent='❌'; fail++; update(); };
+  });
+  list.appendChild(sec);
+});
+
+function update(){
+  const s = document.getElementById('summary');
+  const done = ok + fail;
+  if(done < total){
+    s.textContent = `⏳ فحص... (${done}/${total})`;
+    return;
+  }
+  const bg = fail===0 ? '#dcfce7' : fail < total*0.1 ? '#fef3c7' : '#fee2e2';
+  const col = fail===0 ? '#16a34a' : fail < total*0.1 ? '#ca8a04' : '#dc2626';
+  s.style.background = bg;
+  s.style.color = col;
+  s.textContent = fail===0
+    ? `🎉 كل الملفات تعمل! (${ok}/${total})`
+    : `✅ نجح: ${ok}   ❌ فشل: ${fail}   (من ${total})`;
+}
+</script>
+</body>
+</html>
