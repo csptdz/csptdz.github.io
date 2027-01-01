@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>التحضيري: الحروف والأرقام</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:10px;background:#fef9c3;color:#1e293b;font:20px/1.7 Tahoma,sans-serif;text-align:center}
+main{max-width:620px;margin:auto}
+h1{color:#db2777;margin:4px;font-size:1.5rem}
+button{font:inherit;border:3px solid #0003;border-radius:16px;padding:8px;cursor:pointer;color:#1e293b;background:#fff;touch-action:manipulation}
+button:active{transform:scale(.96)}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.g button{font-size:2rem}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.big{font-size:2.2rem;min-width:80px}
+.pad{position:relative;width:300px;height:300px;margin:8px auto;background:#fff;border:4px dashed #f472b6;border-radius:18px;overflow:hidden}
+canvas{position:absolute;top:0;left:0;touch-action:none}
+#top{pointer-events:none}
+.dot{width:40px;height:40px;border-radius:50%}
+a{color:#2563eb}
+#lock{position:fixed;inset:0;z-index:9;background:#fef9c3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#big{font-size:min(48vw,38vh);line-height:1.3;font-weight:bold}
+#pics{font-size:2.2rem;max-width:90vw}
+#sub{font-size:2.5rem}
+#key{font-size:1.6rem;margin-top:16px;touch-action:none}
+#lock small{font-size:.8rem;opacity:.6}
+#voiceInfo{font-size:.75rem;color:#64748b;margin-top:6px}
+#startScreen{position:fixed;inset:0;z-index:100;background:#fef9c3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px}
+#startScreen h1{color:#db2777;font-size:2rem;margin:0}
+#startBtn{font-size:2rem;padding:20px 50px;border-radius:30px;background:#22c55e;color:#fff;border:none;cursor:pointer;font-weight:bold;box-shadow:0 6px 20px #22c55e66}
+#startBtn:active{transform:scale(.96)}
+</style>
+</head>
+<body>
+<main>
+  <h1>🌰 أتعلّم وألوّن</h1>
+  <div id="app"></div>
+  <p><a href="./">العودة إلى المتجر</a></p>
+  <div id="voiceInfo"></div>
+</main>
+
+<script>
+/* ============================================================
+   البيانات: الحرف|اسمه|المثال|صورته|ملف_الحرف|ملف_الكلمة
+   ============================================================ */
+const L=`أ|أَلِف|إِبْرِيق|🫖|a|ibriq;ب|بَاء|بَاب|🚪|b|bab;ت|تَاء|تَاج|👑|t|taj;ث|ثَاء|ثَلْج|❄️|th|thalj;ج|جِيم|جَرَس|🔔|j|jaras;ح|حَاء|حَقِيبَة|🎒|h|haqiba;خ|خَاء|خَيْمَة|⛺|kh|khayma;د|دَال|دَرَّاجَة|🚲|d|darraja;ذ|ذَال|ذَهَب|🟨|dh|dhahab;ر|رَاء|رَادْيُو|📻|r|radyo;ز|زَاي|زِرّ|🔘|z|zirr;س|سِين|سَيَّارَة|🚗|s|sayyara;ش|شِين|شَمْعَة|🕯️|sh|shamca;ص|صَاد|صَارُوخ|🚀|sad|sarukh;ض|ضَاد|ضَوْء|💡|dad|daw;ط|طَاء|طَائِرَة|✈️|ta|taira;ظ|ظَاء|ظَرْف|✉️|dha|dharf;ع|عَيْن|عَلَم|🇩🇿|ayn|alam;غ|غَيْن|غَيْمَة|☁️|ghayn|ghayma;ف|فَاء|فُسْتَان|👗|f|fustan;ق|قَاف|قَلَم|✏️|q|qalam;ك|كَاف|كُرَة|⚽|k|kura;ل|لَام|لَوْحَة|🖼️|l|lawha;م|مِيم|مِفْتَاح|🔑|m|miftah;ن|نُون|نَظَّارَة|👓|n|naddara;ه|هَاء|هَاتِف|📱|ha|hatif;و|وَاو|وَرَقَة|📄|w|waraqa;ي|يَاء|يَخْت|🛥️|y|yakht`.split(';').map(x=>x.split('|'));
+
+const N='صِفْر وَاحِد اِثْنَان ثَلَاثَة أَرْبَعَة خَمْسَة سِتَّة سَبْعَة ثَمَانِيَة تِسْعَة عَشَرَة'.split(' ');
+const C=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7','#ec4899','#92400e'];
+const H=['فَتْحَة','ضَمَّة','كَسْرَة','سُكُون'];
+const HKEY=['fatha','damma','kasra','sukun'];
+
+const app=document.getElementById('app');
+const AUDIO_BASE = 'audio/';
+
+/* ============================================================
+   🎧 محرك الصوت ثلاثي الطبقات
+   ============================================================ */
+const audioCache = {};
+const failedUrls = new Set();
+let arVoice = null;
+
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  const voices = speechSynthesis.getVoices();
+  arVoice = voices.find(v=>v.lang==='ar-SA')
+         || voices.find(v=>v.lang==='ar-EG')
+         || voices.find(v=>v.lang.startsWith('ar'))
+         || null;
+  updateInfo();
+}
+function updateInfo(){
+  const info = document.getElementById('voiceInfo');
+  if(!info) return;
+  const ok = Object.keys(audioCache).filter(k=>!failedUrls.has(k)).length;
+  info.textContent = `🎧 MP3: ${ok} • TTS: ${arVoice?arVoice.name:'غير متاح'}`;
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+/* --- الطبقة 1: MP3 من السيرفر --- */
+function playMp3(url, onEnd){
+  return new Promise((resolve, reject)=>{
+    if(failedUrls.has(url)) return reject();
+    let a = audioCache[url];
+    if(!a){ a = new Audio(url); a.preload='auto'; audioCache[url]=a; }
+    try{ a.currentTime = 0; }catch(e){}
+    let done = false;
+    const finish = ok => {
+      if(done) return; done = true;
+      a.onended = a.onerror = null;
+      if(ok){ onEnd && onEnd(); resolve(); }
+      else { failedUrls.add(url); reject(); }
+    };
+    a.onended = ()=>finish(true);
+    a.onerror = ()=>finish(false);
+    setTimeout(()=>{ if(!done && a.paused) finish(false); }, 4000);
+    a.play().catch(()=>finish(false));
+  });
+}
+
+/* --- الطبقة 2: Google TTS (بدون مفتاح) --- */
+function playGoogleTTS(text, onEnd){
+  return new Promise((resolve, reject)=>{
+    const url = 'https://translate.google.com/translate_tts'
+      + '?ie=UTF-8&client=tw-ob&tl=ar&q=' + encodeURIComponent(text);
+    const a = new Audio(url);
+    a.crossOrigin = 'anonymous';
+    let done = false;
+    const finish = ok => {
+      if(done) return; done = true;
+      a.onended = a.onerror = null;
+      if(ok){ onEnd && onEnd(); resolve(); }
+      else reject();
+    };
+    a.onended = ()=>finish(true);
+    a.onerror = ()=>finish(false);
+    setTimeout(()=>{ if(!done && a.paused) finish(false); }, 5000);
+    a.play().catch(()=>finish(false));
+  });
+}
+
+/* --- الطبقة 3: speechSynthesis المحلي --- */
+function speakLocal(text, onEnd){
+  if(!('speechSynthesis' in window)){ onEnd && onEnd(); return; }
+  if(!arVoice) loadVoices();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = arVoice ? arVoice.lang : 'ar-SA';
+  u.rate = 0.65; u.pitch = 1.05; u.volume = 1;
+  if(arVoice) u.voice = arVoice;
+  if(onEnd){ u.onend = onEnd; u.onerror = onEnd; }
+  setTimeout(()=>speechSynthesis.speak(u), 60);
+}
+
+/* --- الدالة الرئيسية: تجرّب الثلاثة بالترتيب --- */
+function say(mp3RelPath, fallbackText, onEnd){
+  const finish = ()=>{ onEnd && onEnd(); };
+  const tryLocal = ()=>speakLocal(fallbackText, finish);
+  const tryGoogle = ()=>{
+    if(navigator.onLine === false) return tryLocal();
+    playGoogleTTS(fallbackText, finish).catch(tryLocal);
+  };
+  if(mp3RelPath){
+    const url = AUDIO_BASE + mp3RelPath;
+    playMp3(url, finish).catch(tryGoogle);
+  } else {
+    tryGoogle();
+  }
+}
+
+/* ============================================================
+   تحميل مسبق ذكي (لا يثقل الهاتف)
+   ============================================================ */
+function preloadLetter(i){
+  const [,name,word,,lf,wf] = L[i];
+  [`letters/${lf}.mp3`,`words/${wf}.mp3`].forEach(f=>{
+    const url = AUDIO_BASE + f;
+    if(!audioCache[url]){
+      const a = new Audio(); a.preload='auto'; a.src=url; audioCache[url]=a;
+    }
+  });
+}
+function preloadNumber(i){
+  const url = AUDIO_BASE + `numbers/${i}.mp3`;
+  if(!audioCache[url]){
+    const a = new Audio(); a.preload='auto'; a.src=url; audioCache[url]=a;
+  }
+}
+
+/* ============================================================
+   أدوات واجهة
+   ============================================================ */
+function btn(html,fn,box,cls=''){const b=document.createElement('button');b.innerHTML=html;b.className=cls;b.onclick=fn;box.append(b);return b}
+function div(cls){const d=document.createElement('div');d.className=cls;app.append(d);return d}
+const soft=i=>C[i%C.length]+'44';
+
+const forms=h=>[
+  [h+'\u064E', h+'\u064E'],
+  [h+'\u064F', h+'\u064F'],
+  [(h==='أ'?'إ':h)+'\u0650', (h==='أ'?'إ':h)+'\u0650'],
+  [h+'\u0652', 'أَ'+h+'\u0652']
+];
+
+/* ============================================================
+   الصفحات
+   ============================================================ */
+function home(){
+  app.innerHTML='';
+  const r1=div('row');
+  btn('▶️ الحروف تلقائيًا',()=>auto(letterSteps()),r1,'big');
+  btn('▶️ الأرقام تلقائيًا',()=>auto(numberSteps()),r1,'big');
+  const r2=div('row');
+  btn('🔤 الحُرُوف',letters,r2,'big');
+  btn('🔢 الأَرْقَام',numbers,r2,'big');
+}
+function letters(){
+  app.innerHTML='';
+  btn('🏠 الرئيسية',home,app);
+  const g=div('g');
+  L.forEach((x,i)=>btn(x[0],()=>letter(i),g).style.background=soft(i));
+}
+function numbers(){
+  app.innerHTML='';
+  btn('🏠 الرئيسية',home,app);
+  const g=div('g');
+  N.forEach((x,i)=>btn(i,()=>number(i),g).style.background=soft(i));
+}
+function letter(i){
+  const [h,name,word,pic,lf,wf]=L[i];
+  app.innerHTML='';
+  btn('⬅️ كل الحروف',letters,app);
+  btn(`🔊 ${name}`,()=>say(`letters/${lf}.mp3`, name),div('row'),'big');
+  const r=div('row');
+  forms(h).forEach(([f,v],k)=>{
+    btn(f,()=>say(`harakat/${HKEY[k]}.mp3`, v),r,'big').style.background=soft(k*2);
+  });
+  btn(`${pic} ${word}`,()=>say(`words/${wf}.mp3`, word),div('row'),'big');
+  paint(h);
+  nav(i,L.length,letter);
+  preloadLetter(i);
+  say(`letters/${lf}.mp3`, name);
+}
+function number(i){
+  app.innerHTML='';
+  btn('⬅️ كل الأرقام',numbers,app);
+  btn(`🔊 ${i} — ${N[i]}`,()=>say(`numbers/${i}.mp3`, N[i]),div('row'),'big');
+  div('row').textContent = i ? '🎈'.repeat(i) : 'لا شيء';
+  paint(String(i));
+  nav(i,N.length,number);
+  preloadNumber(i);
+  say(`numbers/${i}.mp3`, N[i]);
+}
+function nav(i,len,go){
+  const r=div('row');
+  if(i>0)btn('➡️ السابق',()=>go(i-1),r);
+  if(i<len-1)btn('التالي ⬅️',()=>go(i+1),r);
+}
+
+/* ============================================================
+   لوحة الرسم
+   ============================================================ */
+let color=C[0];
+function paint(sign){
+  div('').textContent='🎨 لَوِّنْ بإصبعك';
+  const r=div('row'), pad=div('pad');
+  pad.innerHTML='<canvas width="300" height="300"></canvas><canvas id="top" width="300" height="300"></canvas>';
+  const [low,top]=pad.querySelectorAll('canvas');
+  const c=low.getContext('2d'), o=top.getContext('2d');
+  o.font='bold 220px Tahoma'; o.textAlign='center'; o.textBaseline='middle';
+  o.lineWidth=5; o.strokeStyle='#1e293b'; o.strokeText(sign,150,150);
+  C.forEach(k=>btn('',()=>color=k,r,'dot').style.background=k);
+  btn('🧽 مسح',()=>c.clearRect(0,0,300,300),r);
+  let on=false;
+  const at=e=>{const b=low.getBoundingClientRect();return[(e.clientX-b.left)*300/b.width,(e.clientY-b.top)*300/b.height]};
+  low.onpointerdown=e=>{on=true;low.setPointerCapture(e.pointerId);const p=at(e);c.beginPath();c.moveTo(...p);c.lineCap=c.lineJoin='round';c.lineWidth=22;c.strokeStyle=color;c.lineTo(...p);c.stroke()};
+  low.onpointermove=e=>{if(on){c.lineTo(...at(e));c.stroke()}};
+  low.onpointerup=low.onpointercancel=()=>on=false;
+}
+
+/* ============================================================
+   التشغيل التلقائي + قفل الأطفال
+   ============================================================ */
+let run=0;
+const letterSteps=()=>L.flatMap(([h,name,word,pic,lf,wf])=>[
+  {big:h, sub:name, mp3:`letters/${lf}.mp3`, say:name},
+  ...forms(h).map(([f,v],k)=>({big:f, sub:H[k], mp3:`harakat/${HKEY[k]}.mp3`, say:v})),
+  {big:pic, sub:word, mp3:`words/${wf}.mp3`, say:word}
+]);
+const numberSteps=()=>N.map((n,i)=>({
+  big:String(i), sub:n, mp3:`numbers/${i}.mp3`, say:n, pics:'🎈'.repeat(i)
+}));
+
+function talk(step, done){
+  let over=false;
+  const end=()=>{if(!over){over=true;setTimeout(done,900)}};
+  setTimeout(end, 5000);
+  say(step.mp3, step.say, end);
+}
+
+function auto(steps){
+  const me=++run;
+  const box=document.createElement('div');
+  box.id='lock';
+  box.innerHTML='<div id="big"></div><div id="pics"></div><div id="sub"></div><button id="key">🔒</button><small>للخروج: اضغط القفل 3 ثوانٍ</small>';
+  document.body.append(box);
+  document.documentElement.requestFullscreen?.().catch(()=>{});
+  let wake; navigator.wakeLock?.request('screen').then(w=>wake=w).catch(()=>{});
+  history.pushState(null,''); onpopstate=()=>history.pushState(null,'');
+  onbeforeunload=e=>e.preventDefault();
+  box.oncontextmenu=e=>e.preventDefault();
+  let i=0, hold;
+  const key=box.querySelector('#key');
+  key.onpointerdown=()=>{key.textContent='⏳';hold=setTimeout(stop,3000)};
+  key.onpointerup=key.onpointerleave=key.onpointercancel=()=>{clearTimeout(hold);key.textContent='🔒'};
+  function stop(){
+    run++; box.remove(); onpopstate=onbeforeunload=null; wake?.release();
+    if(document.fullscreenElement) document.exitFullscreen();
+    speechSynthesis?.cancel();
+    Object.values(audioCache).forEach(a=>{ try{a.pause()}catch(e){} });
+  }
+  function next(){
+    if(me!==run) return;
+    const x=steps[i++%steps.length], b=box.querySelector('#big');
+    b.textContent=x.big; b.style.color=C[i%C.length];
+    box.querySelector('#pics').textContent=x.pics||'';
+    box.querySelector('#sub').textContent=x.sub;
+    talk(x, next);
+  }
+  next();
+}
+
+/* ============================================================
+   🚀 شاشة البدء (حل مشكلة autoplay على الهواتف)
+   ============================================================ */
+const startScreen = document.createElement('div');
+startScreen.id = 'startScreen';
+startScreen.innerHTML = `
+  <h1>🌰 أتعلّم وألوّن</h1>
+  <p style="font-size:1.2rem;color:#475569;margin:0">اضغط للبدء</p>
+  <button id="startBtn">▶️ ابدأ</button>
+  <small style="color:#64748b;text-align:center">سيُطلب منك السماح بالصوت<br>يعمل على الجوال والحاسوب</small>
+`;
+document.body.append(startScreen);
+
+document.getElementById('startBtn').onclick = async () => {
+  // 1) فتح قفل Web Audio API
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new Ctx();
+    await ctx.resume();
+    const buf = ctx.createBuffer(1, 1, 22050);
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.connect(ctx.destination); src.start(0);
+  }catch(e){}
+
+  // 2) فتح قفل speechSynthesis
+  if('speechSynthesis' in window){
+    try{
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  // 3) إخفاء الشاشة وبدء التطبيق
+  startScreen.remove();
+  home();
+};
+</script>
+</body>
+</html>
