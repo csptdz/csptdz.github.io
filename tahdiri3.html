@@ -150,6 +150,9 @@ function say(mp3RelPath, fallbackText, onEnd){
   }
 }
 
+/* ============================================================
+   تحميل مسبق ذكي — يشمل الآن harakat_letters (4 ملفات لكل حرف)
+   ============================================================ */
 function preloadLetter(i){
   const [,name,word,,lf,wf] = L[i];
   [`letters/${lf}.mp3`,`words/${wf}.mp3`].forEach(f=>{
@@ -158,6 +161,13 @@ function preloadLetter(i){
       const a = new Audio(); a.preload='auto'; a.src=url; audioCache[url]=a;
     }
   });
+  // ⭐ تحميل مسبق للحروف بالحركات (4 ملفات)
+  for(let k=0; k<4; k++){
+    const url = AUDIO_BASE + `harakat_letters/${lf}_${k}.mp3`;
+    if(!audioCache[url]){
+      const a = new Audio(); a.preload='auto'; a.src=url; audioCache[url]=a;
+    }
+  }
 }
 function preloadNumber(i){
   const url = AUDIO_BASE + `numbers/${i}.mp3`;
@@ -166,6 +176,9 @@ function preloadNumber(i){
   }
 }
 
+/* ============================================================
+   أدوات واجهة
+   ============================================================ */
 function btn(html,fn,box,cls=''){const b=document.createElement('button');b.innerHTML=html;b.className=cls;b.onclick=fn;box.append(b);return b}
 function div(cls){const d=document.createElement('div');d.className=cls;app.append(d);return d}
 const soft=i=>C[i%C.length]+'44';
@@ -177,6 +190,9 @@ const forms=h=>[
   [h+'\u0652', 'أَ'+h+'\u0652']
 ];
 
+/* ============================================================
+   الصفحات
+   ============================================================ */
 function home(){
   app.innerHTML='';
   const r1=div('row');
@@ -198,6 +214,8 @@ function numbers(){
   const g=div('g');
   N.forEach((x,i)=>btn(i,()=>number(i),g).style.background=soft(i));
 }
+
+/* ⭐ التعديل الرئيسي: الحركات تُشغّل harakat_letters/${lf}_${k}.mp3 */
 function letter(i){
   const [h,name,word,pic,lf,wf]=L[i];
   app.innerHTML='';
@@ -205,7 +223,8 @@ function letter(i){
   btn(`🔊 ${name}`,()=>say(`letters/${lf}.mp3`, name),div('row'),'big');
   const r=div('row');
   forms(h).forEach(([f,v],k)=>{
-    btn(f,()=>say(`harakat/${HKEY[k]}.mp3`, v),r,'big').style.background=soft(k*2);
+    btn(f,()=>say(`harakat_letters/${lf}_${k}.mp3`, v, ()=>{}),r,'big')
+      .style.background=soft(k*2);
   });
   btn(`${pic} ${word}`,()=>say(`words/${wf}.mp3`, word),div('row'),'big');
   paint(h);
@@ -213,6 +232,7 @@ function letter(i){
   preloadLetter(i);
   say(`letters/${lf}.mp3`, name);
 }
+
 function number(i){
   app.innerHTML='';
   btn('⬅️ كل الأرقام',numbers,app);
@@ -229,6 +249,9 @@ function nav(i,len,go){
   if(i<len-1)btn('التالي ⬅️',()=>go(i+1),r);
 }
 
+/* ============================================================
+   لوحة الرسم
+   ============================================================ */
 let color=C[0];
 function paint(sign){
   div('').textContent='🎨 لَوِّنْ بإصبعك';
@@ -247,10 +270,18 @@ function paint(sign){
   low.onpointerup=low.onpointercancel=()=>on=false;
 }
 
+/* ============================================================
+   التشغيل التلقائي + قفل الأطفال
+   ⭐ letterSteps يستخدم harakat_letters الآن
+   ============================================================ */
 let run=0;
 const letterSteps=()=>L.flatMap(([h,name,word,pic,lf,wf])=>[
   {big:h, sub:name, mp3:`letters/${lf}.mp3`, say:name},
-  ...forms(h).map(([f,v],k)=>({big:f, sub:H[k], mp3:`harakat/${HKEY[k]}.mp3`, say:v})),
+  ...forms(h).map(([f,v],k)=>({
+    big:f, sub:H[k],
+    mp3:`harakat_letters/${lf}_${k}.mp3`,  // ⭐ الحرف بحركته
+    say:v
+  })),
   {big:pic, sub:word, mp3:`words/${wf}.mp3`, say:word}
 ]);
 const numberSteps=()=>N.map((n,i)=>({
@@ -296,6 +327,9 @@ function auto(steps){
   next();
 }
 
+/* ============================================================
+   🚀 شاشة البدء
+   ============================================================ */
 const startScreen = document.createElement('div');
 startScreen.id = 'startScreen';
 startScreen.innerHTML = `
