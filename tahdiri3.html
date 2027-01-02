@@ -29,6 +29,9 @@ a{color:#2563eb}
 #big{font-size:min(48vw,38vh);line-height:1.3;font-weight:bold}
 #pics{font-size:min(30vw,28vh);line-height:1.2;max-width:95vw}
 #sub{font-size:min(8vw,5vh)}
+/* الأرقام فقط: خمسة بالونات في كل سطر كي لا تخرج من الشاشة */
+#lock.num #big{font-size:min(36vw,20vh)}
+#lock.num #pics{font-size:min(13vw,10vh);width:7em;max-width:95vw;text-align:center;overflow-wrap:anywhere}
 #key{font-size:1.6rem;margin-top:16px;touch-action:none}
 #lock small{font-size:.8rem;opacity:.6}
 #voiceInfo{font-size:.75rem;color:#64748b;margin-top:6px}
@@ -348,6 +351,7 @@ function auto(steps){
     if(me!==run) return;
     const x=steps[i++%steps.length], b=box.querySelector('#big');
     b.textContent=x.big; b.style.color=C[i%C.length];
+    box.classList.toggle('num',(x.mp3||'').startsWith('numbers/'));
     box.querySelector('#pics').textContent=x.pics||'';
     box.querySelector('#sub').textContent=x.sub;
     talk(x, next);
