@@ -39,6 +39,21 @@ a{color:#2563eb}
 #startScreen h1{color:#db2777;font-size:2rem;margin:0}
 #startBtn{font-size:2rem;padding:20px 50px;border-radius:30px;background:#22c55e;color:#fff;border:none;cursor:pointer;font-weight:bold;box-shadow:0 6px 20px #22c55e66}
 #startBtn:active{transform:scale(.96)}
+/* صفحة الحرف/الرقم اليدوية فقط: تصغير لتظهر كاملة في الشاشة */
+body:has(.pad){padding:4px}
+body:has(.pad) h1,body:has(.pad) main>p{display:none}
+#app:has(.pad){font-size:1rem;line-height:1.35}
+#app:has(.pad) button{padding:3px 8px;border-radius:12px}
+#app:has(.pad) .row{margin:4px 0;gap:5px}
+#app:has(.pad) .big{font-size:1.4rem}
+#app .row:has(.haraka-btn){display:grid;grid-template-columns:repeat(4,1fr)}
+#app:has(.pad) .haraka-btn{min-width:0;padding:2px}
+#app:has(.pad) .haraka-btn .hform{font-size:1.6rem}
+#app:has(.pad) .haraka-btn .hpic{font-size:1.4rem}
+#app:has(.pad) .haraka-btn .hword{font-size:.75rem}
+#app:has(.pad) .dot{width:28px;height:28px;min-width:0;padding:0}
+.pad{width:min(300px,82vw,34vh);height:auto;aspect-ratio:1}
+.pad canvas{width:100%;height:100%}
 </style>
 </head>
 <body>
