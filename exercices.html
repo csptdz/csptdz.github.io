@@ -100,16 +100,39 @@ const rnd=n=>1+Math.floor(Math.random()*n);
 function math(){
  const max=Math.ceil([10,50,100,1000,10000][year-1]*[.6,1,2][lvl]);
  return Array.from({length:8},()=>{
-  const ops=lvl==0?[1,2]:year<2?[1,2,5]:lvl==1?[1,2,3]:[3,4,5];
-  const t=ops[rnd(ops.length)-1],big=year>2?[5,9,12][lvl]:4;
-  let a=rnd(max),b=rnd(max),s,r,h;
-  if(t==1){s=`${a} + ${b} = ؟`;r=a+b;h="اجمع الآحاد ثم العشرات"}
-  else if(t==2){if(b>a)[a,b]=[b,a];s=`${a} − ${b} = ؟`;r=a-b;h="تحقق: الناتج + المطروح = المطروح منه"}
-  else if(t==5){s=`${a} + ؟ = ${a+b}`;r=b;h=`${a+b} − ${a} = ${b}`}
-  else{a=rnd(big)+1;b=rnd(big)+1;
-   if(t==3){s=`${a} × ${b} = ؟`;r=a*b;h=`جدول ضرب ${a}`}
-   else{s=`${a*b} ÷ ${a} = ؟`;r=b;h=`لأن ${a} × ${b} = ${a*b}`}}
-  return {q:`<bdi dir="ltr">${s}</bdi>`,r:String(r),o:mix([r,r+1,r>0?r-1:r+2]).map(String),h};
+  const ops=lvl==0?[1,2]:year<2?[1,2,5]:lvl==1?[1,2,3]:[1,2,3,4,5];
+  const t=ops[rnd(ops.length)-1];
+  const big=year>2?[5,9,12][lvl]:4;
+  let a,b,s,r,h;
+  if(t==1){
+   a=rnd(max);b=rnd(max);
+   s=`${a} + ${b} = ؟`;r=a+b;h="اجمع الآحاد ثم العشرات";
+  }else if(t==2){
+   a=rnd(max);b=rnd(max);if(b>a)[a,b]=[b,a];
+   s=`${a} − ${b} = ؟`;r=a-b;h="تحقق: الناتج + المطروح = المطروح منه";
+  }else if(t==5){
+   a=rnd(max);b=rnd(max);
+   s=`${a} + ؟ = ${a+b}`;r=b;h=`${a+b} − ${a} = ${b}`;
+  }else if(t==3){
+   a=rnd(big)+1;b=rnd(big)+1;
+   s=`${a} × ${b} = ؟`;r=a*b;h=`جدول ضرب ${a}`;
+  }else{
+   a=rnd(big)+1;b=rnd(big)+1;
+   s=`${a*b} ÷ ${a} = ؟`;r=b;h=`لأن ${a} × ${b} = ${a*b}`;
+  }
+  // خيارات خاطئة منطقية وغير مكررة وغير سالبة
+  const wrongs=new Set();
+  let d=1;
+  while(wrongs.size<2){
+   const cand=r+d;
+   if(cand!==r&&cand>=0)wrongs.add(cand);
+   if(wrongs.size<2){
+    const cand2=r-d;
+    if(cand2!==r&&cand2>=0)wrongs.add(cand2);
+   }
+   d++;
+  }
+  return {q:`<bdi dir="ltr">${s}</bdi>`,r:String(r),o:mix([r,...wrongs]).map(String),h};
  });
 }
 function btn(text,fn,cls=""){const e=document.createElement('button');e.innerHTML=text;e.className=cls;e.onclick=fn;return e}
