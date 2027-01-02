@@ -16,6 +16,10 @@ button:active{transform:scale(.96)}
 .g button{font-size:2rem}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .big{font-size:2.2rem;min-width:80px}
+.haraka-btn{min-width:110px;line-height:1.1;padding:6px 4px}
+.haraka-btn .hform{font-size:2rem;font-weight:bold;display:block}
+.haraka-btn .hpic{font-size:1.7rem;display:block}
+.haraka-btn .hword{font-size:.85rem;display:block;color:#334155}
 .pad{position:relative;width:300px;height:300px;margin:8px auto;background:#fff;border:4px dashed #f472b6;border-radius:18px;overflow:hidden}
 canvas{position:absolute;top:0;left:0;touch-action:none}
 #top{pointer-events:none}
@@ -23,8 +27,8 @@ canvas{position:absolute;top:0;left:0;touch-action:none}
 a{color:#2563eb}
 #lock{position:fixed;inset:0;z-index:9;background:#fef9c3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
 #big{font-size:min(48vw,38vh);line-height:1.3;font-weight:bold}
-#pics{font-size:2.2rem;max-width:90vw}
-#sub{font-size:2.5rem}
+#pics{font-size:min(30vw,28vh);line-height:1.2;max-width:95vw}
+#sub{font-size:min(8vw,5vh)}
 #key{font-size:1.6rem;margin-top:16px;touch-action:none}
 #lock small{font-size:.8rem;opacity:.6}
 #voiceInfo{font-size:.75rem;color:#64748b;margin-top:6px}
@@ -44,9 +48,13 @@ a{color:#2563eb}
 
 <script>
 /* ============================================================
-   البيانات: الحرف|اسمه|المثال|صورته|ملف_الحرف|ملف_الكلمة
+   البيانات:
+   الحرف|اسمه|المثال|صورته|ملف_الحرف|ملف_الكلمة|
+   كلمة_الفتحة|صورة_الفتحة|كلمة_الضمة|صورة_الضمة|
+   كلمة_الكسرة|صورة_الكسرة|كلمة_السكون|صورة_السكون
+   (كل الكلمات من الجماد والأشياء فقط)
    ============================================================ */
-const L=`أ|أَلِف|إِبْرِيق|🫖|a|a;ب|بَاء|بَاب|🚪|b|b;ت|تَاء|تَاج|👑|t|t;ث|ثَاء|ثَلْج|❄️|th|th;ج|جِيم|جَرَس|🔔|j|j;ح|حَاء|حَقِيبَة|🎒|h|h;خ|خَاء|خَيْمَة|⛺|kh|kh;د|دَال|دَرَّاجَة|🚲|d|d;ذ|ذَال|ذَهَب|🟨|dh|dh;ر|رَاء|رَادْيُو|📻|r|r;ز|زَاي|زِرّ|🔘|z|z;س|سِين|سَيَّارَة|🚗|s|s;ش|شِين|شَمْعَة|🕯️|sh|sh;ص|صَاد|صَارُوخ|🚀|sad|sad;ض|ضَاد|ضَوْء|💡|dad|dad;ط|طَاء|طَائِرَة|✈️|ta|ta;ظ|ظَاء|ظَرْف|✉️|dha|dha;ع|عَيْن|عَلَم|🇩🇿|ayn|ayn;غ|غَيْن|غَيْمَة|☁️|ghayn|ghayn;ف|فَاء|فُسْتَان|👗|f|f;ق|قَاف|قَلَم|✏️|q|q;ك|كَاف|كُرَة|⚽|k|k;ل|لَام|لَوْحَة|🖼️|l|l;م|مِيم|مِفْتَاح|🔑|m|m;ن|نُون|نَظَّارَة|👓|n|n;ه|هَاء|هَاتِف|📱|ha|ha;و|وَاو|وَرَقَة|📄|w|w;ي|يَاء|يَخْت|🛥️|y|y`.split(';').map(x=>x.split('|'));
+const L=`أ|أَلِف|إِبْرِيق|🫖|a|a|أَنَانَاس|🍍|أُرْجُوحَة|🛝|إِبْرِيق|🫖|فَأْس|🪓;ب|بَاء|بَاب|🚪|b|b|بَاب|🚪|بُرْتُقَالَة|🍊|بِطَاقَة|💳|حَبْل|🪢;ت|تَاء|تَاج|👑|t|t|تَاج|👑|تُفَّاحَة|🍎|تِلْفَاز|📺|مِتْر|📏;ث|ثَاء|ثَلْج|❄️|th|th|ثَلَّاجَة|🧊|ثُرَيَّا|💡|ثِيَاب|👕|مِثْقَاب|🛠️;ج|جِيم|جَرَس|🔔|j|j|جَرَس|🔔|جُبْن|🧀|جِسْر|🌉|نَجْمَة|⭐;ح|حَاء|حَقِيبَة|🎒|h|h|حَقِيبَة|🎒|حُلْوَى|🍬|حِذَاء|👞|مِحْفَظَة|👛;خ|خَاء|خَيْمَة|⛺|kh|kh|خَيْمَة|⛺|خُبْز|🍞|خِزَانَة|🗄️|صَخْرَة|🪨;د|دَال|دَرَّاجَة|🚲|d|d|دَفْتَر|📓|دُمْيَة|🪆|دِينَار|🪙|مِدْفَأَة|🔥;ذ|ذَال|ذَهَب|🟨|dh|dh|ذَهَب|🟨|ذُرَة|🌽|ذِرْوَة|🏔️|مِذْيَاع|📻;ر|رَاء|رَادْيُو|📻|r|r|رَادْيُو|📻|رُزّ|🍚|رِسَالَة|✉️|مِرْآة|🪞;ز|زَاي|زِرّ|🔘|z|z|زَيْت|🫒|زُجَاجَة|🍾|زِرّ|🔘|مِزْهَرِيَّة|🏺;س|سِين|سَيَّارَة|🚗|s|s|سَيَّارَة|🚗|سُلَّم|🪜|سِوَار|📿|مِسْطَرَة|📏;ش|شِين|شَمْعَة|🕯️|sh|sh|شَمْس|☀️|شُبَّاك|🪟|شِرَاع|⛵|مِشْط|🪮;ص|صَاد|صَارُوخ|🚀|sad|sad|صَحْن|🍽️|صُنْدُوق|📦|صِنَّارَة|🎣|مِصْبَاح|💡;ض|ضَاد|ضَوْء|💡|dad|dad|ضَوْء|💡|ضُحَى|🌅|ضِمَادَة|🩹|مِضْرَب|🏏;ط|طَاء|طَائِرَة|✈️|ta|ta|طَائِرَة|✈️|طُوب|🧱|طِلَاء|🎨|مِطْرَقَة|🔨;ظ|ظَاء|ظَرْف|✉️|dha|dha|ظَرْف|✉️|ظُرُوف|📩|ظِلّ|⛱️|عَظْم|🦴;ع|عَيْن|عَلَم|🇩🇿|ayn|ayn|عَلَم|🇩🇿|عُلْبَة|🥫|عِنَب|🍇|مِعْطَف|🧥;غ|غَيْن|غَيْمَة|☁️|ghayn|ghayn|غَيْمَة|☁️|غُرْفَة|🛏️|غِطَاء|🛌|مِغْرَفَة|🥄;ف|فَاء|فُسْتَان|👗|f|f|فَانُوس|🏮|فُسْتَان|👗|فِنْجَان|☕|مِفْتَاح|🔑;ق|قَاف|قَلَم|✏️|q|q|قَلَم|✏️|قُفْل|🔒|قِدْر|🍲|مِقْلَاة|🍳;ك|كَاف|كُرَة|⚽|k|k|كَأْس|🥛|كُرَة|⚽|كِتَاب|📖|مِكْنَسَة|🧹;ل|لَام|لَوْحَة|🖼️|l|l|لَوْحَة|🖼️|لُعْبَة|🎲|لِحَاف|🛏️|مِلْعَقَة|🥄;م|مِيم|مِفْتَاح|🔑|m|m|مَنْزِل|🏠|مُكَعَّب|🧊|مِفْتَاح|🔑|شَمْعَة|🕯️;ن|نُون|نَظَّارَة|👓|n|n|نَظَّارَة|👓|نُقُود|💰|نِعَال|🩴|بِنْطَال|👖;ه|هَاء|هَاتِف|📱|ha|ha|هَاتِف|📱|هُلَام|🍮|هِلَال|🌙|مَهْد|🛏️;و|وَاو|وَرَقَة|📄|w|w|وَرَقَة|📄|وُرُود|🌹|وِسَادَة|🛏️|ثَوْب|👕;ي|يَاء|يَخْت|🛥️|y|y|يَخْت|🛥️|يُورُو|💶|مَقَايِيس|📐|بَيْت|🏠`.split(';').map(x=>x.split('|'));
 
 const N='صِفْر وَاحِد اِثْنَان ثَلَاثَة أَرْبَعَة خَمْسَة سِتَّة سَبْعَة ثَمَانِيَة تِسْعَة عَشَرَة'.split(' ');
 const C=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7','#ec4899','#92400e'];
@@ -150,18 +158,14 @@ function say(mp3RelPath, fallbackText, onEnd){
   }
 }
 
-/* ============================================================
-   تحميل مسبق ذكي — يشمل الآن harakat_letters (4 ملفات لكل حرف)
-   ============================================================ */
 function preloadLetter(i){
-  const [,name,word,,lf,wf] = L[i];
+  const [,name,word,,lf,wf]=L[i];
   [`letters/${lf}.mp3`,`words/${wf}.mp3`].forEach(f=>{
     const url = AUDIO_BASE + f;
     if(!audioCache[url]){
       const a = new Audio(); a.preload='auto'; a.src=url; audioCache[url]=a;
     }
   });
-  // ⭐ تحميل مسبق للحروف بالحركات (4 ملفات)
   for(let k=0; k<4; k++){
     const url = AUDIO_BASE + `harakat_letters/${lf}_${k}.mp3`;
     if(!audioCache[url]){
@@ -215,16 +219,24 @@ function numbers(){
   N.forEach((x,i)=>btn(i,()=>number(i),g).style.background=soft(i));
 }
 
-/* ⭐ التعديل الرئيسي: الحركات تُشغّل harakat_letters/${lf}_${k}.mp3 */
+/* ⭐ عرض الحركات مع الصورة والكلمة (يدويًا) */
 function letter(i){
-  const [h,name,word,pic,lf,wf]=L[i];
+  const d = L[i];
+  const h = d[0], name = d[1], word = d[2], pic = d[3], lf = d[4], wf = d[5];
+  const hWords = [d[6], d[8], d[10], d[12]];
+  const hPics  = [d[7], d[9], d[11], d[13]];
   app.innerHTML='';
   btn('⬅️ كل الحروف',letters,app);
   btn(`🔊 ${name}`,()=>say(`letters/${lf}.mp3`, name),div('row'),'big');
   const r=div('row');
   forms(h).forEach(([f,v],k)=>{
-    btn(f,()=>say(`harakat_letters/${lf}_${k}.mp3`, v, ()=>{}),r,'big')
-      .style.background=soft(k*2);
+    const html = `<span class="hform">${f}</span>
+                  <span class="hpic">${hPics[k]}</span>
+                  <span class="hword">${hWords[k]}</span>`;
+    const b = btn(html,
+      ()=>say(`harakat_letters/${lf}_${k}.mp3`, v, ()=>say(`harakat_words/${lf}_${k}.mp3`, hWords[k], ()=>{})),
+      r, 'haraka-btn');
+    b.style.background=soft(k*2);
   });
   btn(`${pic} ${word}`,()=>say(`words/${wf}.mp3`, word),div('row'),'big');
   paint(h);
@@ -272,18 +284,28 @@ function paint(sign){
 
 /* ============================================================
    التشغيل التلقائي + قفل الأطفال
-   ⭐ letterSteps يستخدم harakat_letters الآن
+   ⭐ يشمل الحركات الأربع مع صورة وكلمة الجماد لكل حركة
+   ⭐ الإيموجي كبير وواضح
    ============================================================ */
 let run=0;
-const letterSteps=()=>L.flatMap(([h,name,word,pic,lf,wf])=>[
-  {big:h, sub:name, mp3:`letters/${lf}.mp3`, say:name},
-  ...forms(h).map(([f,v],k)=>({
-    big:f, sub:H[k],
-    mp3:`harakat_letters/${lf}_${k}.mp3`,  // ⭐ الحرف بحركته
-    say:v
-  })),
-  {big:pic, sub:word, mp3:`words/${wf}.mp3`, say:word}
-]);
+const letterSteps=()=>L.flatMap((d)=>{
+  const h=d[0], name=d[1], word=d[2], pic=d[3], lf=d[4], wf=d[5];
+  const hWords = [d[6], d[8], d[10], d[12]];
+  const hPics  = [d[7], d[9], d[11], d[13]];
+  return [
+    {big:h, sub:name, mp3:`letters/${lf}.mp3`, say:name},
+    ...forms(h).map(([f,v],k)=>({
+      big:f,
+      sub:`${H[k]} — ${hWords[k]}`,
+      pics:hPics[k],
+      mp3:`harakat_letters/${lf}_${k}.mp3`,
+      say:v,
+      followText: hWords[k],
+      followMp3: `harakat_words/${lf}_${k}.mp3`
+    })),
+    {big:pic, sub:word, mp3:`words/${wf}.mp3`, say:word}
+  ];
+});
 const numberSteps=()=>N.map((n,i)=>({
   big:String(i), sub:n, mp3:`numbers/${i}.mp3`, say:n, pics:'🎈'.repeat(i)
 }));
@@ -291,8 +313,14 @@ const numberSteps=()=>N.map((n,i)=>({
 function talk(step, done){
   let over=false;
   const end=()=>{if(!over){over=true;setTimeout(done,900)}};
-  setTimeout(end, 5000);
-  say(step.mp3, step.say, end);
+  setTimeout(end, 7000);
+  if(step.followText){
+    say(step.mp3, step.say, ()=>{
+      say(step.followMp3, step.followText, end);
+    });
+  } else {
+    say(step.mp3, step.say, end);
+  }
 }
 
 function auto(steps){
