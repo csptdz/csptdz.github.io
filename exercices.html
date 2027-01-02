@@ -106,19 +106,19 @@ function math(){
   let a,b,s,r,h;
   if(t==1){
    a=rnd(max);b=rnd(max);
-   s=`${a} + ${b} = ؟`;r=a+b;h="اجمع الآحاد ثم العشرات";
+   s=`${a} + ${b} = ?`;r=a+b;h="اجمع الآحاد ثم العشرات";
   }else if(t==2){
    a=rnd(max);b=rnd(max);if(b>a)[a,b]=[b,a];
-   s=`${a} − ${b} = ؟`;r=a-b;h="تحقق: الناتج + المطروح = المطروح منه";
+   s=`${a} − ${b} = ?`;r=a-b;h="تحقق: الناتج + المطروح = المطروح منه";
   }else if(t==5){
    a=rnd(max);b=rnd(max);
-   s=`${a} + ؟ = ${a+b}`;r=b;h=`${a+b} − ${a} = ${b}`;
+   s=`${a} + □ = ${a+b}`;r=b;h=`<bdi dir="ltr">${a+b} − ${a} = ${b}</bdi>`;
   }else if(t==3){
    a=rnd(big)+1;b=rnd(big)+1;
-   s=`${a} × ${b} = ؟`;r=a*b;h=`جدول ضرب ${a}`;
+   s=`${a} × ${b} = ?`;r=a*b;h=`جدول ضرب ${a}`;
   }else{
    a=rnd(big)+1;b=rnd(big)+1;
-   s=`${a*b} ÷ ${a} = ؟`;r=b;h=`لأن ${a} × ${b} = ${a*b}`;
+   s=`${a*b} ÷ ${a} = ?`;r=b;h=`لأن <bdi dir="ltr">${a} × ${b} = ${a*b}</bdi>`;
   }
   // خيارات خاطئة منطقية وغير مكررة وغير سالبة
   const wrongs=new Set();
